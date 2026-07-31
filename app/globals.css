@@ -1,0 +1,222 @@
+@import "tailwindcss";
+
+/* ============================================================
+   THE MARK — design tokens
+   Palette derived from the logo (#2732FA) + brand palette.
+   ============================================================ */
+
+@theme {
+  /* Core surfaces */
+  --color-paper: #ecebe6;
+  --color-paper-2: #e3e1db;
+  --color-ink: #22292a;
+  --color-ink-2: #3d4544;
+  --color-ink-3: #6d7674;
+
+  /* Brand */
+  --color-mark: #2732fa;
+  --color-mark-ink: #1b23b8;
+  /* The brand blue is too dark to read on ink — this tint clears 4.5:1 there. */
+  --color-mark-soft: #8b93ff;
+  --color-pink: #ee7ba2;
+  --color-teal: #2bb2ae;
+
+  /* Lines */
+  --color-line: rgba(34, 41, 42, 0.12);
+  --color-line-strong: rgba(34, 41, 42, 0.24);
+
+  /* Type */
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.22, 1.4, 0.36, 1);
+
+  /* Radii — echoes the 16% corner radius of the icon mark */
+  --radius-mark: 1.25rem;
+  --radius-mark-lg: 2rem;
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+
+@layer base {
+  :root {
+    --nav-h: 76px;
+    color-scheme: light;
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--nav-h) + 16px);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv01";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--color-mark);
+    color: #fff;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 0.92;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Visible, on-brand focus — never removed, only restyled. */
+  :focus-visible {
+    outline: 2px solid var(--color-mark);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  button,
+  a {
+    touch-action: manipulation;
+  }
+}
+
+/* ============================================================
+   Utilities
+   ============================================================ */
+
+@utility container-mark {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 96rem;
+  padding-inline: 1.25rem;
+
+  @media (width >= 48rem) {
+    padding-inline: 2.5rem;
+  }
+
+  @media (width >= 90rem) {
+    padding-inline: 4rem;
+  }
+}
+
+/* Editorial display sizes */
+@utility display-hero {
+  /* Sized so "Good ideas deserve" holds one line in its column at every width. */
+  font-size: clamp(2.25rem, 5.3vw, 5.25rem);
+  line-height: 0.9;
+  letter-spacing: -0.042em;
+
+  @media (width < 40rem) {
+    font-size: clamp(2rem, 9vw, 2.75rem);
+  }
+}
+
+@utility display-xl {
+  font-size: clamp(2.75rem, 8.4vw, 8.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+
+@utility display-lg {
+  font-size: clamp(2.25rem, 6.2vw, 5.75rem);
+  line-height: 0.92;
+  letter-spacing: -0.038em;
+}
+
+@utility display-md {
+  font-size: clamp(1.75rem, 3.6vw, 3.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+@utility hairline {
+  border-top: 1px solid var(--color-line);
+}
+
+/* Subtle paper grain — keeps flat backgrounds from feeling like a template */
+@utility grain {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* ============================================================
+   Cursor — desktop only, disabled on touch (see CustomCursor.tsx)
+   ============================================================ */
+
+@media (hover: hover) and (pointer: fine) {
+  body[data-cursor="on"],
+  body[data-cursor="on"] * {
+    cursor: none !important;
+  }
+}
+
+/* ============================================================
+   Scroll-lock for the case-study overlay
+   ============================================================ */
+
+body[data-scroll-locked="true"] {
+  overflow: hidden;
+}
+
+/* ============================================================
+   Reduced motion — animation becomes decoration, not information
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Cal.com embed inherits the page, not its own chrome */
+.cal-embed-shell iframe {
+  border-radius: var(--radius-mark);
+}
