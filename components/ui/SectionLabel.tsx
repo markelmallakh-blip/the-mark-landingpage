@@ -10,7 +10,7 @@ export function SectionLabel({
   children: string;
   tone?: "ink" | "paper";
 }) {
-  const color = tone === "paper" ? "text-paper/65" : "text-ink-3";
+  const color = tone === "paper" ? "text-paper/85" : "text-ink-3";
   return (
     <div className={`label-mono flex items-center gap-2 ${color}`}>
       <CornerBracket className="size-3 shrink-0" />

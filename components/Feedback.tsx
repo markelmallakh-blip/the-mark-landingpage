@@ -87,7 +87,7 @@ export function Feedback() {
   });
 
   return (
-    <section className="pb-8 md:pb-12" aria-labelledby="feedback-title">
+    <section className="pb-8 pt-16 md:pb-12 md:pt-24" aria-labelledby="feedback-title">
       <div className="container-mark">
         <div
           ref={ref}
