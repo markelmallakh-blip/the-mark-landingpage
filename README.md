@@ -10,8 +10,12 @@ npm run build    # production build
 npm run typecheck
 ```
 
-> Running `npm run build` while `npm run dev` is live will 404 the dev server's
-> CSS — restart `npm run dev` afterwards.
+> **Never run `npm run build` while `npm run dev` is live.** They share
+> `.next`, so the production build corrupts the dev server's module manifest
+> and every request starts returning 500 (`__webpack_modules__[moduleId] is
+> not a function`). Use `npm run build:check` instead — it builds into a
+> scratch directory and leaves the dev server untouched. If you hit the 500:
+> stop dev, `rm -rf .next`, start it again.
 
 ---
 

@@ -15,6 +15,14 @@ const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
 
+  /**
+   * Dev and production share `.next` by default, so running a build while
+   * `npm run dev` is live corrupts the dev server's module manifest and every
+   * request 500s. `npm run build:check` sets this to a scratch directory so a
+   * verification build can never take the dev server down.
+   */
+  distDir: process.env.NEXT_DIST_DIR ?? ".next",
+
   basePath,
   assetPrefix: basePath || undefined,
 
