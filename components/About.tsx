@@ -1,7 +1,6 @@
 "use client";
 
-import { MaskText, Reveal } from "./ui/Reveal";
-import { SectionLabel } from "./ui/SectionLabel";
+import { Reveal, WaveText } from "./ui/Reveal";
 import { Stats } from "./Stats";
 
 export function About() {
@@ -13,24 +12,16 @@ export function About() {
     >
       <div className="container-mark">
         <div className="grid gap-y-8 lg:grid-cols-12 lg:gap-x-6">
-          <Reveal className="lg:col-span-3">
-            <SectionLabel index="01">About</SectionLabel>
-          </Reveal>
-
-          <div className="lg:col-span-9">
-            <MaskText
+          <div className="lg:col-span-12">
+            <WaveText
               as="h2"
               id="about-title"
-              lines={[
-                "We design. We solve.",
-                <>
-                  We leave a mark<span className="text-mark">.</span>
-                </>,
-              ]}
-              className="display-lg font-display max-w-[16ch]"
+              accentFinal
+              lines={["We design. We solve.", "We leave a mark."]}
+              className="display-lg font-display mx-auto max-w-[18ch] text-center"
             />
 
-            <div className="mt-10 grid gap-6 md:mt-14 md:grid-cols-2 md:gap-10 lg:mt-16">
+            <div className="mt-12 grid gap-6 md:mt-16 md:grid-cols-2 md:gap-10 lg:mt-20">
               <Reveal delay={0.05}>
                 <p className="text-lg leading-[1.5] text-ink-2 md:text-xl">
                   The Mark is a digital product design studio helping startups
