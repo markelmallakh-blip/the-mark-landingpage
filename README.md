@@ -15,6 +15,47 @@ npm run typecheck
 
 ---
 
+## Deployment — GitHub Pages
+
+Pushing to `main` triggers `.github/workflows/deploy.yml`, which builds a static
+export and publishes it. Nothing to run by hand.
+
+The site is a **static export** (`output: "export"`), which forces three things:
+
+1. **No image optimization.** `images.unoptimized` is on, so source images ship
+   as-is — they must be right-sized before committing. The avatar is 224px for a
+   56px slot; don't drop a 4000px photo in and expect Next to fix it.
+2. **`public/.nojekyll` must exist.** GitHub Pages runs Jekyll by default, and
+   Jekyll ignores folders starting with `_` — which would silently 404 every
+   file in `_next/`. Deleting that file breaks the whole site.
+3. **`basePath` is not optional.** A project site lives at
+   `…github.io/the-mark-landingpage`, so assets need that prefix; a custom
+   domain serves from the root and must not have it. The workflow reads it from
+   `actions/configure-pages`, so it flips automatically when a domain is
+   attached — no code change needed.
+
+### Linking to files in /public
+
+`next/image` does **not** apply `basePath` when `unoptimized` is set, and a
+plain `<img>` never does. Both would 404 on the project-site URL. Use the helper:
+
+```tsx
+import { asset } from "@/lib/site";
+<img src={asset("/brand/the-mark-logo.svg")} />
+```
+
+### Attaching the-mark-eg.com
+
+1. Repo → Settings → Pages → Custom domain → `the-mark-eg.com` → Save
+2. At Namecheap, replace the parked records with GitHub's four `A` records for
+   the apex plus a `CNAME` for `www` → `markelmallakh-blip.github.io`
+3. Wait for the DNS check, then tick **Enforce HTTPS**
+4. Set `site.url` in `lib/site.ts` if it ever changes
+
+The MX records for email forwarding are untouched by any of this.
+
+---
+
 ## What still needs your content
 
 Everything structural is finished. Three things are deliberately empty, and

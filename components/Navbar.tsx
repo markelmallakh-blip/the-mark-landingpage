@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { site } from "@/lib/site";
+import { asset, site } from "@/lib/site";
 import { MarkButton } from "./ui/Button";
 import { ArrowUpRight } from "./ui/Marks";
 import { easeOutExpo } from "@/lib/motion";
@@ -90,7 +90,7 @@ export function Navbar() {
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/brand/the-mark-logo.svg"
+                src={asset("/brand/the-mark-logo.svg")}
                 alt={site.name}
                 width={128}
                 height={32}

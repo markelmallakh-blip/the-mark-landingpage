@@ -2,6 +2,9 @@ import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
+/* Required by output: "export" — generate this once at build time. */
+export const dynamic = "force-static";
+
 /**
  * Link preview. This is the first thing anyone sees when the site gets shared,
  * so it uses the real display face and the real hero line rather than a

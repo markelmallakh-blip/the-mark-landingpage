@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { site } from "@/lib/site";
+import { asset, site } from "@/lib/site";
 import { MarkButton } from "./ui/Button";
 import { ArrowUpRight } from "./ui/Marks";
 import { MaskText, Reveal } from "./ui/Reveal";
@@ -114,7 +114,7 @@ export function Booking() {
             <Reveal delay={0.2}>
               <div className="mt-10 flex items-center gap-4 border-t border-line pt-6">
                 <Image
-                  src="/brand/avatar.png"
+                  src={asset("/brand/avatar.png")}
                   alt="Mark Amir, founder of The Mark"
                   width={56}
                   height={56}

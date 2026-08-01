@@ -1,32 +1,30 @@
+/**
+ * Static export, built for GitHub Pages.
+ *
+ * A project site is served from a subpath (…github.io/the-mark-landingpage),
+ * so every asset URL needs that prefix. A custom domain serves from the root
+ * and must NOT have it. That's the one switch between the two, so it lives in
+ * an env var rather than being hardcoded: set NEXT_PUBLIC_BASE_PATH to "" when
+ * the-mark-eg.com is attached.
+ */
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  output: "export",
   reactStrictMode: true,
   poweredByHeader: false,
+
+  basePath,
+  assetPrefix: basePath || undefined,
+
   images: {
-    formats: ["image/avif", "image/webp"],
+    /* No server to optimise on. Source images must be right-sized already. */
+    unoptimized: true,
   },
 
-  /* Set here rather than in vercel.json so they survive a change of host. */
-  async headers() {
-    return [
-      {
-        source: "/:path*",
-        headers: [
-          { key: "X-Content-Type-Options", value: "nosniff" },
-          { key: "X-Frame-Options", value: "SAMEORIGIN" },
-          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-          {
-            key: "Permissions-Policy",
-            value: "camera=(), microphone=(), geolocation=(), interest-cohort=()",
-          },
-          {
-            key: "Strict-Transport-Security",
-            value: "max-age=63072000; includeSubDomains; preload",
-          },
-        ],
-      },
-    ];
-  },
+  /* Static hosts serve /path/ as /path/index.html. */
+  trailingSlash: true,
 };
 
 export default nextConfig;

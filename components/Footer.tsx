@@ -1,6 +1,6 @@
 "use client";
 
-import { site } from "@/lib/site";
+import { asset, site } from "@/lib/site";
 import { MarkButton } from "./ui/Button";
 import { ArrowUpRight } from "./ui/Marks";
 import { MaskText, Reveal } from "./ui/Reveal";
@@ -20,7 +20,7 @@ export function Footer() {
           <div className="lg:col-span-7">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/brand/the-mark-logo.svg"
+              src={asset("/brand/the-mark-logo.svg")}
               alt={site.name}
               width={140}
               height={35}

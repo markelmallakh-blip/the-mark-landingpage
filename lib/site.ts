@@ -3,6 +3,15 @@
  * links, handles, the Cal.com booking link and the headline stats.
  */
 
+/**
+ * Prefix a /public path with the deploy's base path.
+ *
+ * next/image does this on its own; a plain <img> does not, and on a GitHub
+ * Pages project site a root-absolute src resolves above the subpath and 404s.
+ */
+export const asset = (path: string) =>
+  `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
+
 export const site = {
   name: "The Mark",
   tagline: "UX & Product Design Studio",
