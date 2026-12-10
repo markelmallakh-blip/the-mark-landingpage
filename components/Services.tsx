@@ -1,113 +1,111 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { DeviceStackVisual, FlowResolveVisual } from "./ServiceVisuals";
-import { MaskText, Reveal } from "./ui/Reveal";
+import { Reveal } from "./ui/Reveal";
 import { SectionLabel } from "./ui/SectionLabel";
 
-/* On the blue field the mark-blue hover state would be invisible, so the
-   accent inverts to paper instead. */
-function Tag({ children }: { children: ReactNode }) {
-  return (
-    <li className="label-mono rounded-full border border-paper/35 px-3 py-1.5 text-paper/85 transition-colors duration-300 hover:border-paper hover:text-paper">
-      {children}
-    </li>
-  );
-}
-
-function Service({
+function ServiceCard({
   number,
   kicker,
   title,
+  lead,
   body,
   tags,
-  visual,
-  flip = false,
+  delay = 0,
 }: {
   number: string;
   kicker: string;
   title: ReactNode;
-  body: ReactNode;
+  lead: string;
+  body: string;
   tags: string[];
-  visual: ReactNode;
-  flip?: boolean;
+  delay?: number;
 }) {
   return (
-    <article className="grid items-center gap-8 lg:grid-cols-12 lg:gap-x-10">
-      <div
-        className={`lg:col-span-5 ${flip ? "lg:col-start-8 lg:row-start-1" : ""}`}
-      >
-        <Reveal>
-          <p className="label-mono mb-5 flex items-center gap-2.5 text-paper/85">
-            <span className="grid size-6 place-items-center rounded-full bg-paper text-[0.625rem] font-medium text-mark">
-              {number}
-            </span>
-            {kicker}
-          </p>
-        </Reveal>
-
-        <MaskText
-          as="h3"
-          lines={[title]}
-          className="display-md font-display max-w-[14ch]"
-        />
-
-        <Reveal delay={0.06}>
-          <div className="mt-5 space-y-4 text-base leading-[1.6] text-paper md:text-lg">
-            {body}
-          </div>
-        </Reveal>
-
-        <Reveal delay={0.12}>
-          <ul className="mt-7 flex flex-wrap gap-2">
-            {tags.map((t) => (
-              <Tag key={t}>{t}</Tag>
-            ))}
-          </ul>
-        </Reveal>
+    <Reveal
+      delay={delay}
+      className="flex flex-col rounded-[1.75rem] bg-paper p-7 text-ink md:rounded-[2.25rem] md:p-10 lg:p-12"
+    >
+      <div className="flex items-center justify-between">
+        <span className="text-[0.9375rem] font-medium text-ink-3">{kicker}</span>
+        <span className="font-display text-[2.5rem] font-extrabold leading-none tracking-[-0.04em] text-mark/15">
+          {number}
+        </span>
       </div>
 
-      <Reveal
-        delay={0.08}
-        className={`lg:col-span-6 ${flip ? "lg:col-start-1 lg:row-start-1" : "lg:col-start-7"}`}
-      >
-        {visual}
-      </Reveal>
-    </article>
+      <h3 className="mt-10 max-w-[12ch] font-display text-[clamp(2.25rem,4vw,3.75rem)] font-extrabold leading-[0.9] tracking-[-0.04em] md:mt-16">
+        {title}
+      </h3>
+
+      <p className="mt-6 text-lg font-medium leading-[1.45] md:text-xl">{lead}</p>
+      <p className="mt-3 text-base leading-[1.65] text-ink-3 md:text-[1.0625rem]">
+        {body}
+      </p>
+
+      <div className="flex-1" />
+      <ul className="mt-10 grid grid-cols-1 border-t border-line sm:grid-cols-2">
+        {tags.map((t) => (
+          <li
+            key={t}
+            className="flex items-center gap-3 border-b border-line py-3.5 text-[0.9375rem] sm:odd:pr-4 sm:even:pl-4"
+          >
+            <span className="size-2 shrink-0 rounded-[2px] bg-mark" />
+            {t}
+          </li>
+        ))}
+      </ul>
+    </Reveal>
   );
 }
 
+const process = [
+  {
+    step: "Listen",
+    body: "Your idea, requirements, users and business — before anything else.",
+  },
+  {
+    step: "Map",
+    body: "Journeys, flows, architecture and wireframes that make sense first.",
+  },
+  {
+    step: "Design",
+    body: "Tailored interfaces, systems and prototypes. No recycled templates.",
+  },
+  {
+    step: "Iterate",
+    body: "Edits and refinement until it’s something you’re happy to launch.",
+  },
+];
+
 export function Services() {
   return (
-    /* Full-bleed: the colour lives on the section, the container sits inside,
-       so the band runs edge to edge and splits the page in two. */
     <section
       id="services"
-      className="grain relative isolate scroll-mt-24 bg-mark py-24 text-paper md:py-32 lg:py-40"
+      className="relative isolate scroll-mt-24 bg-mark py-24 text-paper md:py-36 lg:py-44"
       aria-labelledby="services-title"
     >
       <div className="container-mark">
-        <div className="grid gap-y-8 lg:grid-cols-12 lg:gap-x-6">
+        <div className="grid gap-y-10 lg:grid-cols-12 lg:gap-x-6">
           <Reveal className="lg:col-span-3">
-            <SectionLabel index="02" tone="paper">Services</SectionLabel>
+            <SectionLabel index="02" tone="paper">
+              Services
+            </SectionLabel>
           </Reveal>
 
           <div className="lg:col-span-9">
-            <MaskText
-              as="h2"
-              id="services-title"
-              lines={[
-                <>
-                  From &ldquo;we have an idea&rdquo;
-                </>,
-                <>
-                  to &ldquo;damn, this works<span className="text-pink">.</span>&rdquo;
-                </>,
-              ]}
-              className="display-lg font-display max-w-[18ch]"
-            />
+            <Reveal>
+              <h2
+                id="services-title"
+                className="font-display text-[clamp(2.5rem,6.2vw,6.25rem)] font-extrabold leading-[0.88] tracking-[-0.045em]"
+              >
+                <span className="block">From &ldquo;we have an idea&rdquo;</span>
+                <span className="block">
+                  to &ldquo;damn, this works.&rdquo;
+                </span>
+              </h2>
+            </Reveal>
             <Reveal delay={0.08}>
-              <p className="mt-8 max-w-[58ch] text-lg leading-[1.5] text-paper/85 md:text-xl">
+              <p className="mt-10 max-w-[56ch] text-lg leading-[1.5] text-paper/80 md:text-xl">
                 Whether you&rsquo;re starting from a sketch, an existing product
                 that needs fixing, or a business still doing things the
                 old-fashioned way — we help turn it into a simple digital
@@ -117,28 +115,13 @@ export function Services() {
           </div>
         </div>
 
-        <div className="mt-20 space-y-24 md:mt-28 md:space-y-32 lg:space-y-40">
-          <Service
+        <div className="mt-16 grid gap-4 md:mt-24 lg:grid-cols-2 lg:gap-5">
+          <ServiceCard
             number="01"
             kicker="UX & Product Design"
-            title={
-              <>
-                We solve the messy stuff<span className="text-pink">.</span>
-              </>
-            }
-            body={
-              <>
-                <p>
-                  Complex processes, confusing journeys, scattered requirements —
-                  we turn them into clear, intuitive digital experiences.
-                </p>
-                <p className="text-paper/85">
-                  We understand the business, plan the experience, map user
-                  journeys, build flows and wireframes, and make sure everything
-                  makes sense before worrying about how pretty it looks.
-                </p>
-              </>
-            }
+            title="We solve the messy stuff."
+            lead="Complex processes, confusing journeys, scattered requirements — turned into clear, intuitive experiences."
+            body="We understand the business, plan the experience, map user journeys, build flows and wireframes, and make sure everything makes sense before worrying about how pretty it looks."
             tags={[
               "Product Strategy",
               "UX Research",
@@ -147,29 +130,13 @@ export function Services() {
               "Wireframes",
               "Prototypes",
             ]}
-            visual={<FlowResolveVisual />}
           />
-
-          <Service
+          <ServiceCard
             number="02"
             kicker="UI & Visual Design"
-            title={
-              <>
-                Then we make it look damn good
-                <span className="text-pink">.</span>
-              </>
-            }
-            flip
-            body={
-              <>
-                <p>No recycled templates.</p>
-                <p className="text-paper/85">
-                  Every interface is tailored around the product, audience, and
-                  personality — creating a distinctive experience that still
-                  feels effortless to use.
-                </p>
-              </>
-            }
+            title="Then we make it look damn good."
+            lead="No recycled templates."
+            body="Every interface is tailored around the product, audience, and personality — creating a distinctive experience that still feels effortless to use."
             tags={[
               "Responsive Websites",
               "Web Applications",
@@ -178,9 +145,30 @@ export function Services() {
               "Design Systems",
               "Interactive Prototypes",
             ]}
-            visual={<DeviceStackVisual />}
+            delay={0.08}
           />
         </div>
+
+        <ol className="mt-16 grid grid-cols-1 border-t border-paper/25 sm:grid-cols-2 md:mt-24 lg:grid-cols-4">
+          {process.map((p, i) => (
+            <Reveal
+              as="li"
+              key={p.step}
+              delay={i * 0.06}
+              className="border-b border-paper/25 py-8 sm:pr-8 lg:border-b-0 lg:[&:not(:first-child)]:border-l lg:[&:not(:first-child)]:pl-8"
+            >
+              <span className="font-mono text-[0.75rem] text-paper/60">
+                Step {String(i + 1).padStart(2, "0")}
+              </span>
+              <h3 className="mt-3 font-display text-[2rem] font-extrabold leading-none tracking-[-0.035em]">
+                {p.step}
+              </h3>
+              <p className="mt-3 max-w-[30ch] text-[0.9375rem] leading-[1.55] text-paper/80">
+                {p.body}
+              </p>
+            </Reveal>
+          ))}
+        </ol>
       </div>
     </section>
   );

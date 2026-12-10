@@ -6,19 +6,19 @@ import { useEffect, useRef, useState } from "react";
 import { asset, site } from "@/lib/site";
 import { MarkButton } from "./ui/Button";
 import { ArrowUpRight } from "./ui/Marks";
-import { MaskText, Reveal } from "./ui/Reveal";
+import { Reveal } from "./ui/Reveal";
 import { SectionLabel } from "./ui/SectionLabel";
 
 function Skeleton() {
   return (
     <div className="flex h-full min-h-[26rem] w-full flex-col gap-4 p-6">
-      <span className="label-mono text-ink-3">Loading calendar…</span>
-      <div className="h-8 w-2/5 animate-pulse rounded-full bg-[rgba(34,41,42,0.07)]" />
+      <span className="text-[0.875rem] text-ink-3">Loading calendar…</span>
+      <div className="h-8 w-2/5 animate-pulse rounded-full bg-[rgba(11,13,31,0.06)]" />
       <div className="grid flex-1 grid-cols-7 gap-2">
         {Array.from({ length: 28 }).map((_, i) => (
           <div
             key={i}
-            className="animate-pulse rounded-md bg-[rgba(34,41,42,0.06)]"
+            className="animate-pulse rounded-md bg-[rgba(11,13,31,0.05)]"
             style={{ animationDelay: `${i * 20}ms` }}
           />
         ))}
@@ -69,17 +69,21 @@ export function Booking() {
           <SectionLabel index="06">Let&rsquo;s talk</SectionLabel>
         </Reveal>
 
-        <MaskText
-          as="h2"
+        <h2
           id="booking-title"
-          lines={[
-            "Your idea could be",
-            <>
-              our next favorite project<span className="text-mark">.</span>
-            </>,
-          ]}
-          className="display-lg font-display mt-6 max-w-[22ch]"
-        />
+          className="mt-10 font-display text-[clamp(2.75rem,6.4vw,6.5rem)] font-extrabold leading-[0.78] tracking-[-0.05em]"
+        >
+          <Reveal as="span" className="relative block">
+            Your idea could be
+          </Reveal>
+          <Reveal
+            as="span"
+            delay={0.08}
+            className="stack-cut relative z-10 block text-mark"
+          >
+            our next favorite.
+          </Reveal>
+        </h2>
 
         <div className="mt-14 grid gap-y-10 md:mt-16 lg:grid-cols-12 lg:gap-x-10">
           {/* ---------- invitation ---------- */}
@@ -102,9 +106,9 @@ export function Booking() {
                 {notes.map((n) => (
                   <li
                     key={n}
-                    className="label-mono flex items-center gap-2.5 text-ink-3"
+                    className="flex items-center gap-3 text-[0.9375rem] text-ink-2"
                   >
-                    <span className="inline-block h-px w-4 bg-line-strong" />
+                    <span className="size-2 rounded-[2px] bg-mark" />
                     {n}
                   </li>
                 ))}
@@ -112,14 +116,14 @@ export function Booking() {
             </Reveal>
 
             <Reveal delay={0.2}>
-              <div className="mt-10 flex items-center gap-4 border-t border-line pt-6">
+              <div className="mt-10 flex items-center gap-4 rounded-2xl bg-paper-2 p-4">
                 <Image
                   src={asset("/brand/avatar.png")}
                   alt="Mark Amir, founder of The Mark"
                   width={56}
                   height={56}
                   sizes="56px"
-                  className="size-14 shrink-0 rounded-full bg-paper-2 object-cover"
+                  className="size-14 shrink-0 rounded-xl bg-paper-3 object-cover"
                 />
                 <div>
                   <p className="text-[0.9375rem] font-medium">
@@ -146,15 +150,15 @@ export function Booking() {
           <Reveal delay={0.1} className="lg:col-span-7">
             <div
               ref={ref}
-              className="cal-embed-shell overflow-hidden rounded-mark-lg border border-line bg-paper-2"
+              className="cal-embed-shell overflow-hidden rounded-[1.75rem] border border-line bg-paper md:rounded-[2.25rem]"
             >
               <div className="flex items-center justify-between gap-4 border-b border-line px-5 py-3.5">
-                <span className="label-mono text-ink-3">Book a 30-min intro</span>
+                <span className="text-[0.875rem] font-medium text-ink">Book a 30-min intro</span>
                 <a
                   href={site.calFallbackUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="label-mono flex items-center gap-1.5 text-ink-2 transition-colors hover:text-mark"
+                  className="flex items-center gap-1.5 text-[0.875rem] text-ink-3 transition-colors hover:text-mark"
                 >
                   Open in Cal.com
                   <ArrowUpRight className="size-3" />

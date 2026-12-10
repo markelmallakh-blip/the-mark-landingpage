@@ -1,6 +1,4 @@
-import { CornerBracket } from "./Marks";
-
-/** Consistent editorial section marker: index + name, bracketed by the logo's corner. */
+/** Section marker: a small brand tile with the index, then the name. */
 export function SectionLabel({
   index,
   children,
@@ -10,13 +8,19 @@ export function SectionLabel({
   children: string;
   tone?: "ink" | "paper";
 }) {
-  const color = tone === "paper" ? "text-paper/85" : "text-ink-3";
+  const onBlue = tone === "paper";
   return (
-    <div className={`label-mono flex items-center gap-2 ${color}`}>
-      <CornerBracket className="size-3 shrink-0" />
-      <span>{index}</span>
-      <span aria-hidden="true" className="opacity-40">
-        /
+    <div
+      className={`flex items-center gap-3 text-[0.9375rem] font-medium ${
+        onBlue ? "text-paper" : "text-ink"
+      }`}
+    >
+      <span
+        className={`grid h-7 min-w-7 place-items-center rounded-[0.45rem] px-1.5 font-mono text-[0.6875rem] font-medium ${
+          onBlue ? "bg-paper text-mark" : "bg-mark text-paper"
+        }`}
+      >
+        {index}
       </span>
       <span>{children}</span>
     </div>

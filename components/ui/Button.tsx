@@ -9,7 +9,7 @@ import {
 import type { ReactNode, MouseEvent } from "react";
 import { useRef } from "react";
 
-type Variant = "primary" | "outline" | "ghost";
+type Variant = "primary" | "outline" | "ghost" | "inverse";
 type Size = "sm" | "md" | "lg";
 
 const base =
@@ -19,8 +19,9 @@ const base =
 const variants: Record<Variant, string> = {
   primary: "bg-mark text-white hover:bg-mark-ink",
   outline:
-    "border border-line-strong text-ink hover:border-ink hover:bg-ink hover:text-paper",
+    "border border-line-strong text-ink hover:border-mark hover:bg-mark hover:text-paper",
   ghost: "text-ink hover:text-mark",
+  inverse: "bg-paper text-mark hover:bg-ink hover:text-paper",
 };
 
 const sizes: Record<Size, string> = {
@@ -53,7 +54,7 @@ export function MarkButton({
   variant = "primary",
   size = "md",
   className = "",
-  magnetic = 8,
+  magnetic = 0,
   external,
   ariaLabel,
 }: Props) {

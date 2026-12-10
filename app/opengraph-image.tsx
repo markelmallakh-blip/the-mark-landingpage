@@ -15,8 +15,8 @@ export const alt = "The Mark — Good ideas deserve a great digital experience."
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const PAPER = "#ecebe6";
-const INK = "#22292a";
+const PAPER = "#ffffff";
+const INK = "#0b0d1f";
 const MARK = "#2732fa";
 
 export default async function OpengraphImage() {
@@ -53,7 +53,7 @@ export default async function OpengraphImage() {
               fontSize: 22,
               letterSpacing: 4,
               textTransform: "uppercase",
-              color: "#6d7674",
+              color: "#6e7189",
               display: "flex",
             }}
           >
@@ -86,7 +86,7 @@ export default async function OpengraphImage() {
             fontSize: 21,
             letterSpacing: 2,
             textTransform: "uppercase",
-            color: "#6d7674",
+            color: "#6e7189",
             borderTop: "1px solid rgba(34,41,42,0.16)",
             paddingTop: 26,
           }}

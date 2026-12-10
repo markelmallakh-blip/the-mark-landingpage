@@ -64,100 +64,89 @@ export function Navbar() {
       </a>
 
       <header
-        className="fixed inset-x-0 top-0 z-[100]"
+        className={`fixed inset-x-0 top-0 z-[100] transition-[background-color,box-shadow,backdrop-filter] duration-500 ${
+          scrolled || open
+            ? "bg-paper/80 shadow-[0_1px_0_0_var(--color-line)] backdrop-blur-xl"
+            : "bg-transparent"
+        }`}
         style={{ height: "var(--nav-h)" }}
       >
-        <div className="container-mark flex h-full items-center">
-          <motion.div
-            className="flex h-full w-full items-center justify-between rounded-full px-2 md:px-3"
-            animate={{
-              backgroundColor: scrolled
-                ? "rgba(236,235,230,0.72)"
-                : "rgba(236,235,230,0)",
-              boxShadow: scrolled
-                ? "inset 0 0 0 1px rgba(34,41,42,0.1)"
-                : "inset 0 0 0 1px rgba(34,41,42,0)",
-              backdropFilter: scrolled ? "blur(14px)" : "blur(0px)",
-              height: scrolled ? 56 : 64,
-            }}
-            transition={{ duration: 0.45, ease: easeOutExpo }}
+        <div className="container-mark flex h-full items-center justify-between">
+          <a
+            href="#top"
+            className="flex shrink-0 items-center"
+            aria-label={`${site.name} — back to top`}
           >
-            <a
-              href="#top"
-              className="flex shrink-0 items-center gap-2 pl-2"
-              aria-label={`${site.name} — back to top`}
-              data-cursor-target="cta"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={asset("/brand/the-mark-logo.svg")}
-                alt={site.name}
-                width={128}
-                height={32}
-                className="h-7 w-auto md:h-8"
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={asset("/brand/the-mark-logo.svg")}
+              alt={site.name}
+              width={128}
+              height={64}
+              className="h-9 w-auto md:h-10"
+            />
+          </a>
+
+          <nav
+            aria-label="Primary"
+            className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 md:flex"
+          >
+            {site.nav.map((item) => {
+              const id = item.href.slice(1);
+              const isActive = active === id;
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className={`relative px-3.5 py-2 text-[0.9375rem] font-medium transition-colors hover:text-ink ${
+                    isActive ? "text-ink" : "text-ink-3"
+                  }`}
+                >
+                  {item.label}
+                  {isActive && (
+                    <motion.span
+                      layoutId="nav-active"
+                      className="absolute inset-x-3.5 -bottom-0.5 h-[2px] rounded-full bg-mark"
+                      transition={
+                        reduced
+                          ? { duration: 0 }
+                          : { type: "spring", stiffness: 420, damping: 36 }
+                      }
+                    />
+                  )}
+                </a>
+              );
+            })}
+          </nav>
+
+          <div className="hidden md:block">
+            <MarkButton href="#lets-talk" size="sm">
+              Let&rsquo;s talk
+              <ArrowUpRight className="size-3.5" />
+            </MarkButton>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            className="-mr-2 flex size-11 items-center justify-center rounded-full md:hidden"
+            aria-label={open ? "Close menu" : "Open menu"}
+          >
+            <span className="relative block h-3 w-5">
+              <motion.span
+                className="absolute left-0 block h-[2px] w-full rounded-full bg-ink"
+                animate={{ top: open ? 5 : 0, rotate: open ? 45 : 0 }}
+                transition={{ duration: 0.3, ease: easeOutExpo }}
               />
-            </a>
-
-            <nav
-              aria-label="Primary"
-              className="hidden items-center gap-1 md:flex"
-            >
-              {site.nav.map((item) => {
-                const id = item.href.slice(1);
-                const isActive = active === id;
-                return (
-                  <a
-                    key={item.href}
-                    href={item.href}
-                    data-cursor-target="cta"
-                    className="relative rounded-full px-3.5 py-2 text-[0.9375rem] text-ink-2 transition-colors hover:text-ink"
-                  >
-                    {isActive && (
-                      <motion.span
-                        layoutId="nav-active"
-                        className="absolute inset-0 -z-10 rounded-full bg-[rgba(34,41,42,0.06)]"
-                        transition={
-                          reduced
-                            ? { duration: 0 }
-                            : { type: "spring", stiffness: 400, damping: 34 }
-                        }
-                      />
-                    )}
-                    <span className={isActive ? "text-ink" : undefined}>
-                      {item.label}
-                    </span>
-                  </a>
-                );
-              })}
-
-              <MarkButton href="#lets-talk" size="sm" className="ml-2">
-                Let&rsquo;s talk
-                <ArrowUpRight className="size-3.5" />
-              </MarkButton>
-            </nav>
-
-            <button
-              type="button"
-              onClick={() => setOpen((v) => !v)}
-              aria-expanded={open}
-              aria-controls="mobile-menu"
-              className="-mr-1 flex size-11 items-center justify-center rounded-full md:hidden"
-              aria-label={open ? "Close menu" : "Open menu"}
-            >
-              <span className="relative block h-3 w-5">
-                <motion.span
-                  className="absolute left-0 block h-[1.5px] w-full rounded-full bg-ink"
-                  animate={{ top: open ? 5.5 : 0, rotate: open ? 45 : 0 }}
-                  transition={{ duration: 0.3, ease: easeOutExpo }}
-                />
-                <motion.span
-                  className="absolute left-0 block h-[1.5px] w-full rounded-full bg-ink"
-                  animate={{ top: open ? 5.5 : 11, rotate: open ? -45 : 0 }}
-                  transition={{ duration: 0.3, ease: easeOutExpo }}
-                />
-              </span>
-            </button>
-          </motion.div>
+              <motion.span
+                className="absolute left-0 block h-[2px] w-full rounded-full bg-ink"
+                animate={{ top: open ? 5 : 10, rotate: open ? -45 : 0 }}
+                transition={{ duration: 0.3, ease: easeOutExpo }}
+              />
+            </span>
+          </button>
         </div>
       </header>
 
@@ -166,14 +155,14 @@ export function Navbar() {
           <motion.div
             id="mobile-menu"
             className="fixed inset-0 z-[95] bg-paper md:hidden"
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.28, ease: easeOutExpo }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25, ease: easeOutExpo }}
           >
             <nav
               aria-label="Mobile"
-              className="container-mark flex h-full flex-col justify-center gap-1 pb-24"
+              className="container-mark flex h-full flex-col justify-center pb-16"
             >
               {[...site.nav, { label: "Let's talk", href: "#lets-talk" }].map(
                 (item, i) => {
@@ -183,19 +172,19 @@ export function Navbar() {
                       key={item.href}
                       href={item.href}
                       onClick={() => setOpen(false)}
-                      className={`display-md flex items-center justify-between border-b border-line py-4 font-display font-bold ${
+                      className={`flex items-center justify-between border-b border-line py-4 font-display text-[2.5rem] font-extrabold leading-none tracking-[-0.035em] ${
                         isCta ? "text-mark" : ""
                       }`}
                       initial={{ opacity: 0, y: 18 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{
-                        delay: 0.05 + i * 0.05,
+                        delay: 0.04 + i * 0.05,
                         duration: 0.5,
                         ease: easeOutExpo,
                       }}
                     >
                       {item.label}
-                      {isCta && <ArrowUpRight className="size-6" />}
+                      {isCta && <ArrowUpRight className="size-7" />}
                     </motion.a>
                   );
                 }

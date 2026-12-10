@@ -4,21 +4,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { projects } from "@/lib/projects";
 import { ProjectCard } from "./ProjectCard";
 import { ProjectModal } from "./ProjectModal";
-import { MaskText, Reveal } from "./ui/Reveal";
+import { Reveal } from "./ui/Reveal";
 import { SectionLabel } from "./ui/SectionLabel";
-
-/**
- * Editorial placement. Sizes alternate and columns deliberately don't line
- * up — the grid is 12 columns, the layout just refuses to fill all of them.
- */
-const placement = [
-  "lg:col-span-12",
-  "lg:col-span-4",
-  "lg:col-span-7 lg:col-start-6 lg:mt-20",
-  "lg:col-span-9",
-  "lg:col-span-5 lg:col-start-2",
-  "lg:col-span-4 lg:col-start-8 lg:mt-16",
-];
 
 const HASH = "#work/";
 
@@ -66,25 +53,29 @@ export function Projects() {
       aria-labelledby="work-title"
     >
       <div className="container-mark">
-        <div className="grid gap-y-8 lg:grid-cols-12 lg:gap-x-6">
+        <div className="grid gap-y-10 lg:grid-cols-12 lg:gap-x-6">
           <Reveal className="lg:col-span-3">
             <SectionLabel index="04">Selected work</SectionLabel>
           </Reveal>
 
-          <div className="lg:col-span-9">
-            <MaskText
-              as="h2"
+          <div className="flex flex-col gap-8 lg:col-span-9 lg:flex-row lg:items-end lg:justify-between">
+            <h2
               id="work-title"
-              lines={[
-                "Some marks",
-                <>
-                  we&rsquo;ve already left<span className="text-mark">.</span>
-                </>,
-              ]}
-              className="display-lg font-display max-w-[14ch]"
-            />
-            <Reveal delay={0.08}>
-              <p className="mt-8 max-w-[52ch] text-lg leading-[1.5] text-ink-2 md:text-xl">
+              className="font-display text-[clamp(2.75rem,6.4vw,6.5rem)] font-extrabold leading-[0.78] tracking-[-0.05em]"
+            >
+              <Reveal as="span" className="relative block">
+                Some marks
+              </Reveal>
+              <Reveal
+                as="span"
+                delay={0.08}
+                className="stack-cut relative z-10 block text-mark"
+              >
+                we&rsquo;ve left.
+              </Reveal>
+            </h2>
+            <Reveal delay={0.12}>
+              <p className="max-w-[34ch] text-lg leading-[1.5] text-ink-3">
                 A selection of products, platforms, apps, and websites
                 we&rsquo;ve helped bring to life.
               </p>
@@ -92,16 +83,13 @@ export function Projects() {
           </div>
         </div>
 
-        <div className="mt-16 grid grid-cols-1 gap-x-6 gap-y-16 sm:grid-cols-2 sm:gap-y-20 lg:mt-24 lg:grid-cols-12 lg:gap-y-24">
+        <div className="mt-16 grid grid-cols-1 gap-x-5 gap-y-14 md:grid-cols-2 lg:mt-24 lg:gap-y-20">
           {projects.map((project, i) => (
             <ProjectCard
               key={project.slug}
               project={project}
               index={i}
               onOpen={open}
-              className={`${i === 0 ? "sm:col-span-2" : ""} ${
-                placement[i] ?? "lg:col-span-6"
-              }`}
             />
           ))}
         </div>

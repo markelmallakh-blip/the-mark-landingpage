@@ -8,7 +8,7 @@ import {
   useTransform,
 } from "framer-motion";
 import { useRef } from "react";
-import { MaskText, Reveal } from "./ui/Reveal";
+import { Reveal } from "./ui/Reveal";
 import { SectionLabel } from "./ui/SectionLabel";
 
 /**
@@ -64,11 +64,11 @@ function FloatingNote({
       transition={{ duration: 0.6, delay: 0.1 + index * 0.07 }}
       aria-hidden="true"
     >
-      <div className="flex items-start gap-2.5 rounded-2xl rounded-bl-[6px] bg-paper px-3.5 py-3 text-ink shadow-[0_16px_40px_-24px_rgba(0,0,0,0.9)]">
-        <span className="grid size-6 shrink-0 place-items-center rounded-full bg-mark text-[0.625rem] font-semibold text-white">
+      <div className="flex items-start gap-3 rounded-[1.1rem] rounded-bl-[0.3rem] bg-paper px-4 py-3.5 text-ink shadow-[0_1px_0_rgba(11,13,31,0.04),0_18px_40px_-22px_rgba(11,13,31,0.35)]">
+        <span className="grid size-7 shrink-0 place-items-center rounded-[0.45rem] bg-mark text-[0.625rem] font-semibold text-white">
           {note.author}
         </span>
-        <span className="text-[0.8125rem] leading-snug">{note.text}</span>
+        <span className="pt-1 text-[0.875rem] leading-snug">{note.text}</span>
       </div>
     </motion.div>
   );
@@ -91,7 +91,7 @@ export function Feedback() {
       <div className="container-mark">
         <div
           ref={ref}
-          className="grain relative isolate overflow-hidden rounded-[1.75rem] bg-ink px-5 py-24 text-paper md:rounded-[2.5rem] md:px-10 md:py-32 lg:py-40"
+          className="relative isolate overflow-hidden rounded-[1.75rem] bg-paper-2 px-5 py-24 text-ink md:rounded-[2.5rem] md:px-10 md:py-32 lg:py-40"
         >
           {notes.map((note, i) => (
             <FloatingNote key={note.text} note={note} progress={progress} index={i} />
@@ -99,26 +99,21 @@ export function Feedback() {
 
           <div className="relative z-10 mx-auto flex max-w-[42rem] flex-col items-center text-center">
             <Reveal>
-              <SectionLabel index="03" tone="paper">
-                Feedback
-              </SectionLabel>
+              <SectionLabel index="03">Feedback</SectionLabel>
             </Reveal>
 
-            <MaskText
-              as="h2"
+            <h2
               id="feedback-title"
-              lines={["Got comments?", <>We can take it. 😌</>]}
-              className="display-lg font-display mt-6"
-            />
-
-            <Reveal delay={0.1}>
-              <p className="display-md mt-12 font-display text-mark-soft md:mt-16">
-                Send them over.
-              </p>
-            </Reveal>
+              className="mt-8 font-display text-[clamp(2.75rem,6.4vw,6.5rem)] font-extrabold leading-[0.78] tracking-[-0.05em]"
+            >
+              <span className="relative block">Got comments?</span>
+              <span className="stack-cut relative z-10 block text-mark [--cut:var(--color-paper-2)]">
+                We can take it.
+              </span>
+            </h2>
 
             <Reveal delay={0.16}>
-              <p className="mt-6 text-base leading-[1.6] text-paper/70 md:text-lg">
+              <p className="mt-10 max-w-[48ch] text-base leading-[1.65] text-ink-3 md:mt-12 md:text-lg">
                 We&rsquo;re surprisingly patient with feedback. Good design
                 rarely happens in one shot, so edits, discussions, weird
                 screenshots with arrows, and &ldquo;one last tiny change&rdquo;
@@ -127,8 +122,8 @@ export function Feedback() {
             </Reveal>
 
             <Reveal delay={0.22}>
-              <p className="mt-10 text-lg font-medium md:mt-12 md:text-2xl">
-                We listen. We iterate. We make it better.
+              <p className="mt-10 inline-flex items-center gap-3 rounded-full bg-mark px-6 py-3.5 text-base font-medium text-paper md:text-lg">
+                Send them over. We listen, iterate, and make it better.
               </p>
             </Reveal>
           </div>
