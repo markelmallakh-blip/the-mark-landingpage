@@ -14,7 +14,7 @@ const nav = [
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-mark pt-20 text-paper md:pt-28">
+    <footer data-nav="blue" className="relative overflow-hidden bg-mark pt-20 text-paper md:pt-28">
       <div className="container-mark">
         <div className="grid gap-y-12 lg:grid-cols-12 lg:gap-x-6">
           <div className="lg:col-span-6">

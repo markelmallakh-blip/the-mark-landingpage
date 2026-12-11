@@ -12,28 +12,14 @@ type RevealProps = {
   as?: "div" | "li" | "span" | "p";
 };
 
-/** Generic scroll-in. Collapses to a plain fade when reduced motion is on. */
-export function Reveal({
-  children,
-  delay = 0,
-  y = 24,
-  className,
-  as = "div",
-}: RevealProps) {
-  const reduced = useReducedMotion();
-  const MotionTag = motion[as];
-
-  return (
-    <MotionTag
-      className={className}
-      initial={{ opacity: 0, y: reduced ? 0 : y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={viewportSoft}
-      transition={{ duration: reduced ? 0.2 : 0.7, ease: easeOutExpo, delay: reduced ? 0 : delay }}
-    >
-      {children}
-    </MotionTag>
-  );
+/**
+ * Content is simply there when you arrive — no fade-in on every block, which
+ * is what made the page feel templated (and left sections blank mid-scroll).
+ * Kept as a component so the markup stays stable; `delay` and `y` are ignored.
+ */
+export function Reveal({ children, className, as = "div" }: RevealProps) {
+  const Tag = as;
+  return <Tag className={className}>{children}</Tag>;
 }
 
 /**

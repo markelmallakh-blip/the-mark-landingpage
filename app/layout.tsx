@@ -1,5 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Inter_Tight, JetBrains_Mono } from "next/font/google";
+import {
+  Bricolage_Grotesque,
+  Inter_Tight,
+  JetBrains_Mono,
+  Mrs_Saint_Delafield,
+} from "next/font/google";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -23,6 +28,15 @@ const jetbrains = JetBrains_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
   variable: "--font-jetbrains",
+  display: "swap",
+  preload: false,
+});
+
+/** Handwritten signature on the hero bio card. */
+const signature = Mrs_Saint_Delafield({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-mrs-saint",
   display: "swap",
   preload: false,
 });
@@ -88,7 +102,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${bricolage.variable} ${interTight.variable} ${jetbrains.variable}`}
+      className={`${bricolage.variable} ${interTight.variable} ${jetbrains.variable} ${signature.variable}`}
     >
       <body>
         {children}

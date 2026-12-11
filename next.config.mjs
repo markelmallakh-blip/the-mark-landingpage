@@ -16,12 +16,14 @@ const nextConfig = {
   poweredByHeader: false,
 
   /**
-   * Dev and production share `.next` by default, so running a build while
-   * `npm run dev` is live corrupts the dev server's module manifest and every
-   * request 500s. `npm run build:check` sets this to a scratch directory so a
-   * verification build can never take the dev server down.
+   * `npm run dev` builds into its own folder (.next-dev) so a production
+   * `next build` — which always writes to .next — can run alongside it without
+   * swapping out the files the dev server is serving.
+   *
+   * Only set when asked for: with `output: "export"`, Next treats distDir as
+   * the export destination, and the deploy expects the default `out/`.
    */
-  distDir: process.env.NEXT_DIST_DIR ?? ".next",
+  ...(process.env.NEXT_DIST_DIR ? { distDir: process.env.NEXT_DIST_DIR } : {}),
 
   basePath,
   assetPrefix: basePath || undefined,

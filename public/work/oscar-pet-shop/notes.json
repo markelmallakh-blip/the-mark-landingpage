@@ -1,0 +1,31 @@
+{
+  "slug": "oscar-pet-shop",
+  "name": "Oscar Pet Shop",
+  "tagline": "Online pet store for Egypt and the UAE",
+  "industry": "Pet retail",
+  "location": "Egypt & UAE",
+  "platform": "E-commerce website",
+  "services": ["UX Design", "UI Design", "Responsive design", "Benchmarking", "Email design", "Design system"],
+  "language": "English",
+  "brand": {"primary": "#2F52E0", "accent": "#FFC347", "background": "#FFFFFF"},
+  "overview": "Oscar Pet Shop is an online store for dog, cat and bird owners, selling food, toys, accessories and care products. It serves shoppers in Egypt and the UAE, with prices in EGP or AED depending on the country picked.",
+  "challenge": "A pet store carries many near-identical products across several animals, brands, ages and sizes. Shoppers need to get to the right bag of food for their pet fast, in their own country and currency.",
+  "approach": "We organised the catalogue by pet first (Dogs, Cats, Birds), with mega-menu dropdowns and quick links for New Arrivals, Summer Collection, On Sale and Brands. Listing pages pair side filters for age, size and weight with sorting, and product cards let you add and change quantity without leaving the page. We then designed the full purchase path: product page with pet, age, size, weight and brand facts, cart, checkout, order confirmation, account, wishlist and order tracking states.",
+  "visual": "A bright, friendly look with a warm yellow and a strong blue on white, a rounded display font for headlines and soft pastel tiles behind pet photos and 3D illustrations. Components stay simple and repeatable: pill buttons, heart wishlist toggles and clear blue prices.",
+  "highlights": [
+    "Shop by pet: dogs, cats and birds",
+    "Country and currency switcher (EGP / AED)",
+    "Filters by age, size and weight",
+    "Add to cart straight from listings",
+    "Order tracking and wishlist in account"
+  ],
+  "assets": [
+    {"file": "cover.jpg", "kind": "cover", "page": "Homepage", "alt": "Oscar Pet Shop homepage hero: 'Everything Your Pet Deserves' with pet photos and a Shop Now button"},
+    {"file": "home-full.jpg", "kind": "full", "page": "Homepage", "alt": "Full Oscar Pet Shop homepage with pet categories, best sellers, collections, brands and reviews"},
+    {"file": "page-2.jpg", "kind": "desktop", "page": "Product list", "alt": "Wet food product listing with age and size filters and a sort menu"},
+    {"file": "page-2-full.jpg", "kind": "full", "page": "Product list", "alt": "Full product listing page with filters and a grid of products"},
+    {"file": "page-3.jpg", "kind": "desktop", "page": "Single product", "alt": "Product page with gallery, product details, quantity and Add To Cart button"},
+    {"file": "mobile-1.jpg", "kind": "mobile", "page": "Mobile homepage", "alt": "Oscar Pet Shop mobile homepage hero and Dogs category"},
+    {"file": "mobile-2.jpg", "kind": "mobile", "page": "Mobile product list", "alt": "Mobile New Arrivals listing with filter and sort controls"}
+  ]
+}

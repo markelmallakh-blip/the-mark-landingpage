@@ -1,0 +1,31 @@
+{
+  "slug": "anoush-dahabiya",
+  "name": "Anoush Dahabiya",
+  "tagline": "Booking website for a Nile dahabiya cruise",
+  "industry": "Travel & hospitality",
+  "location": "Egypt",
+  "platform": "Booking website",
+  "services": ["UX Design", "UI Design", "Wireframing", "Responsive design", "Email design", "Design system"],
+  "language": "English",
+  "brand": {"primary": "#A8774C", "accent": "#131313", "background": "#FAF3E0"},
+  "overview": "Anoush Dahabiya runs small-boat cruises on the Nile between Luxor and Aswan. We designed its website so travellers can browse trips and suites, compare prices and book a stay online.",
+  "challenge": "A cruise booking mixes many choices at once: route, dates, stay type, room and guests. The site had to make those choices clear and show the price early, without losing the calm, premium feel of the trip.",
+  "approach": "We put a trip search bar (from, to, stay type, dates) in the homepage hero so booking starts on the first screen. Trips and rooms each get a list page and a detail page with a sticky price card, and checkout is a short form with a live booking summary. On mobile, room booking moves into a bottom sheet with plan cards and date slots that show when a sailing is fully booked.",
+  "visual": "Warm bronze buttons, near-black sections and cream panels sit around large Nile photography. A clean sans-serif with light display headings keeps it elegant, with small icon rows for trip facts like cities, sites, days and amenities.",
+  "highlights": [
+    "Trip search in the homepage hero",
+    "Sticky price card with Book Now",
+    "One-way or round-trip plan options",
+    "Date slots that flag fully booked sailings",
+    "Short checkout with live booking summary"
+  ],
+  "assets": [
+    {"file": "cover.jpg", "kind": "cover", "page": "Homepage", "alt": "Anoush Dahabiya homepage hero with a Nile landscape and a trip search bar"},
+    {"file": "home-full.jpg", "kind": "full", "page": "Homepage", "alt": "Full Anoush Dahabiya homepage with trips, suites, why-book section, guest reviews and articles"},
+    {"file": "page-2.jpg", "kind": "desktop", "page": "Trips list", "alt": "Trips list page with a search bar and trip cards showing route, duration and price per person"},
+    {"file": "page-2-full.jpg", "kind": "full", "page": "Trips list", "alt": "Full trips list page with Nile trips, more Egypt trips and a custom trip request"},
+    {"file": "page-3.jpg", "kind": "desktop", "page": "Room detail", "alt": "Double Room detail page with amenities, room photo and a booking card with total price"},
+    {"file": "mobile-1.jpg", "kind": "mobile", "page": "Mobile homepage – rooms", "alt": "Mobile room picker with tabs for each suite, amenities, photo and Book Now button"},
+    {"file": "mobile-2.jpg", "kind": "mobile", "page": "Mobile room booking sheet", "alt": "Mobile booking bottom sheet with plan cards and date slots, one marked fully booked"}
+  ]
+}

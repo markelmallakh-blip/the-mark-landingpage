@@ -1,28 +1,28 @@
-/** Section marker: a small brand tile with the index, then the name. */
+/**
+ * Section marker: just the section's name, with the brand dot.
+ * `index` is accepted for compatibility but no longer printed — numbering every
+ * section "01 —" was a template tell.
+ */
 export function SectionLabel({
-  index,
   children,
   tone = "ink",
 }: {
-  index: string;
+  index?: string;
   children: string;
   tone?: "ink" | "paper";
 }) {
-  const onBlue = tone === "paper";
+  const onDark = tone === "paper";
   return (
-    <div
-      className={`flex items-center gap-3 text-[0.9375rem] font-medium ${
-        onBlue ? "text-paper" : "text-ink"
+    <p
+      className={`flex items-center gap-2.5 text-[0.9375rem] font-medium ${
+        onDark ? "text-paper/85" : "text-ink-2"
       }`}
     >
       <span
-        className={`grid h-7 min-w-7 place-items-center rounded-[0.45rem] px-1.5 font-mono text-[0.6875rem] font-medium ${
-          onBlue ? "bg-paper text-mark" : "bg-mark text-paper"
-        }`}
-      >
-        {index}
-      </span>
-      <span>{children}</span>
-    </div>
+        aria-hidden="true"
+        className={`size-2 rounded-full ${onDark ? "bg-paper" : "bg-mark"}`}
+      />
+      {children}
+    </p>
   );
 }

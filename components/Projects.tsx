@@ -4,13 +4,16 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { projects } from "@/lib/projects";
 import { ProjectCard } from "./ProjectCard";
 import { ProjectModal } from "./ProjectModal";
-import { Reveal } from "./ui/Reveal";
-import { SectionLabel } from "./ui/SectionLabel";
+import { Dot, SectionHeader } from "./ui/SectionHeader";
 
 const HASH = "#work/";
+/** One wide tile + three rows of two before "see all". */
+const FIRST = 7;
 
 export function Projects() {
   const [active, setActive] = useState<string | null>(null);
+  const [all, setAll] = useState(false);
+  const shown = all ? projects : projects.slice(0, FIRST);
   const lastTrigger = useRef<HTMLElement | null>(null);
 
   /* Deep links: /#work/project-01 opens straight into the case study. */
@@ -49,50 +52,42 @@ export function Projects() {
   return (
     <section
       id="work"
-      className="scroll-mt-24 py-24 md:py-32 lg:py-40"
+      className="scroll-mt-24 py-24 md:py-32"
       aria-labelledby="work-title"
     >
       <div className="container-mark">
-        <div className="grid gap-y-10 lg:grid-cols-12 lg:gap-x-6">
-          <Reveal className="lg:col-span-3">
-            <SectionLabel index="04">Selected work</SectionLabel>
-          </Reveal>
+        <SectionHeader
+          index="04"
+          label="Selected work"
+          id="work-title"
+          title={
+            <>
+              Some marks we&rsquo;ve already left
+              <Dot />
+            </>
+          }
+          intro="Websites, shops and booking platforms we’ve designed for clients in Egypt, Saudi Arabia and the UAE."
+        />
 
-          <div className="flex flex-col gap-8 lg:col-span-9 lg:flex-row lg:items-end lg:justify-between">
-            <h2
-              id="work-title"
-              className="font-display text-[clamp(2.75rem,6.4vw,6.5rem)] font-extrabold leading-[0.78] tracking-[-0.05em]"
-            >
-              <Reveal as="span" className="relative block">
-                Some marks
-              </Reveal>
-              <Reveal
-                as="span"
-                delay={0.08}
-                className="stack-cut relative z-10 block text-mark"
-              >
-                we&rsquo;ve left.
-              </Reveal>
-            </h2>
-            <Reveal delay={0.12}>
-              <p className="max-w-[34ch] text-lg leading-[1.5] text-ink-3">
-                A selection of products, platforms, apps, and websites
-                we&rsquo;ve helped bring to life.
-              </p>
-            </Reveal>
-          </div>
-        </div>
-
-        <div className="mt-16 grid grid-cols-1 gap-x-5 gap-y-14 md:grid-cols-2 lg:mt-24 lg:gap-y-20">
-          {projects.map((project, i) => (
-            <ProjectCard
-              key={project.slug}
-              project={project}
-              index={i}
-              onOpen={open}
-            />
+        <div className="mt-16 grid grid-cols-1 gap-x-5 gap-y-14 md:mt-20 md:grid-cols-2 lg:gap-y-16">
+          {shown.map((project, i) => (
+            <div key={project.slug} className={i === 0 ? "md:col-span-2" : ""}>
+              <ProjectCard project={project} onOpen={open} wide={i === 0} />
+            </div>
           ))}
         </div>
+
+        {!all && projects.length > FIRST && (
+          <div className="mt-14 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setAll(true)}
+              className="rounded-full border border-line-strong px-6 py-3.5 text-[0.9375rem] font-medium transition-colors hover:border-ink hover:bg-ink hover:text-paper"
+            >
+              See all {projects.length} projects
+            </button>
+          </div>
+        )}
       </div>
 
       <ProjectModal slug={active} onClose={close} onNavigate={navigate} />

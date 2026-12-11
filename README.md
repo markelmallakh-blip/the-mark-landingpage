@@ -10,12 +10,12 @@ npm run build    # production build
 npm run typecheck
 ```
 
-> **Never run `npm run build` while `npm run dev` is live.** They share
-> `.next`, so the production build corrupts the dev server's module manifest
-> and every request starts returning 500 (`__webpack_modules__[moduleId] is
-> not a function`). Use `npm run build:check` instead — it builds into a
-> scratch directory and leaves the dev server untouched. If you hit the 500:
-> stop dev, `rm -rf .next`, start it again.
+> `npm run dev` builds into `.next-dev`, and `npm run build` uses `.next` and
+> exports to `out/`, so it's safe to run a production build while the dev
+> server is live. (Don't point `distDir` back at `.next` for dev. With
+> `output: "export"`, Next treats `distDir` as the export folder, so a
+> production build would overwrite the dev server's files and the page would
+> lose its CSS or return 500s.)
 
 ---
 

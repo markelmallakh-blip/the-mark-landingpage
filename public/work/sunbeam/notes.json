@@ -1,0 +1,31 @@
+{
+  "slug": "sunbeam",
+  "name": "Sunbeam Spaces",
+  "tagline": "Website for an interior design studio",
+  "industry": "Interior design & architecture",
+  "location": "Egypt",
+  "platform": "Studio website",
+  "services": ["UX Design", "UI Design", "Responsive design", "Front-end build"],
+  "language": "English",
+  "brand": { "primary": "#2C2929", "accent": "#B4532F", "background": "#F5F3F0" },
+  "url": "https://markelmallakh-blip.github.io/Sunbeam/",
+  "overview": "Sunbeam Design Studio, founded by Lina Magdy, designs residential and commercial interiors across Egypt, from villas and apartments to restaurants, clinics and clubhouses. We designed and built its website to show that work and turn visitors into consultation calls.",
+  "challenge": "An interior studio is judged on its photography first, but clients also need to know what the studio actually does, how fees work and how to start. The site had to stay quiet enough for the spaces to lead, while still answering those questions before someone books.",
+  "approach": "We kept the homepage to one clear story: a full-screen film, the founder, three services, a project carousel tagged by type and location, the developers the studio has worked with, and an FAQ that answers fees, timelines and working abroad. It ends in a booking calendar, so a visitor can pick a consultation slot without leaving the page.",
+  "visual": "A warm off-white and charcoal palette with one rust accent, light geometric type and generous spacing. Large, full-bleed interior renders carry the page, with thin outlined buttons that stay out of their way.",
+  "highlights": [
+    "Full-screen film hero",
+    "Projects tagged by type and location",
+    "Client logo strip of Egyptian developers",
+    "FAQ covering fees, timelines and abroad",
+    "Built-in consultation booking calendar"
+  ],
+  "assets": [
+    { "file": "cover.jpg", "kind": "cover", "page": "Homepage", "alt": "Sunbeam Spaces homepage hero, 'Spaces Composed in Quiet Light' over a wooden pergola" },
+    { "file": "home-full.jpg", "kind": "full", "page": "Homepage", "alt": "Full Sunbeam homepage: founder story, services, selected projects, partner logos, FAQs, blog and booking" },
+    { "file": "page-2.jpg", "kind": "desktop", "page": "Selected projects", "alt": "Selected projects carousel with Sodic Villette, Baxters Restaurant and LA7 Zoya Clubhouse" },
+    { "file": "page-3.jpg", "kind": "desktop", "page": "Consultation booking", "alt": "Consultation booking section with calendar and time slots" },
+    { "file": "mobile-1.jpg", "kind": "mobile", "page": "Homepage (mobile)", "alt": "Sunbeam mobile homepage hero" },
+    { "file": "mobile-2.jpg", "kind": "mobile", "page": "Booking (mobile)", "alt": "Sunbeam mobile consultation booking with calendar" }
+  ]
+}

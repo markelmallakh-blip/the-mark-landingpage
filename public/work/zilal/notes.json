@@ -1,0 +1,29 @@
+{
+  "slug": "zilal",
+  "name": "Zilal",
+  "tagline": "Corporate website for a Saudi refrigeration company",
+  "industry": "Refrigeration & cooling",
+  "location": "Saudi Arabia",
+  "platform": "Corporate website",
+  "services": ["UX Design", "UI Design", "Design system"],
+  "language": "English (Arabic switch in header)",
+  "brand": {"primary": "#1E448D", "accent": "#DB4E32", "background": "#F2F3F5"},
+  "overview": "Zilal Cooling & Trading supplies refrigeration equipment and builds cooling systems for supermarkets, cold stores and industry in Saudi Arabia. We designed its website for engineers and buyers who need to find the right product, see past work and ask for a quote.",
+  "challenge": "Zilal sells both parts and full systems, so the site has to serve someone looking up a compressor spec and someone planning a cold room. Technical detail had to be easy to scan without burying the quote request.",
+  "approach": "We split the site into clear paths: products, solutions, projects and spare parts, each with a list and a detail page. Product pages run from a short overview to key features, a specs table, partner brands and downloadable datasheets, then end in a quote form. Project pages lead with a client and photo so proof of work is up front.",
+  "visual": "A deep blue palette with a strong orange-red for actions, condensed bold headings and clean body text. Real equipment and site photography, angled image crops and partner logos give it an industrial, trustworthy look.",
+  "highlights": [
+    "Separate paths for products, solutions, projects",
+    "Technical specs table on product pages",
+    "Downloadable datasheets, manuals and CAD files",
+    "Quote form at the end of every product",
+    "Partner brand logos as trust signals"
+  ],
+  "assets": [
+    {"file": "cover.jpg", "kind": "cover", "page": "Homepage", "alt": "Zilal homepage hero with a refrigeration unit and the headline Precision Cooling Solutions For Every Scale"},
+    {"file": "home-full.jpg", "kind": "full", "page": "Homepage", "alt": "Zilal homepage with company stats, partner logos, products, solutions and projects"},
+    {"file": "page-2.jpg", "kind": "desktop", "page": "Product detail", "alt": "Product page for semi-hermetic reciprocating compressors with feature tags and a quote button"},
+    {"file": "page-2-full.jpg", "kind": "full", "page": "Product detail", "alt": "Full product page with overview, key features, specs table, partner brands, downloads and quote form"},
+    {"file": "page-3.jpg", "kind": "desktop", "page": "Project detail", "alt": "Project page for a supermarket refrigeration job with client logo over a cold storage photo"}
+  ]
+}

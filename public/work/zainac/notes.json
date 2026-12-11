@@ -1,0 +1,75 @@
+{
+  "slug": "zainac",
+  "name": "Zainac Solar",
+  "tagline": "Corporate website for a solar energy company",
+  "industry": "Solar energy",
+  "platform": "Corporate website",
+  "services": [
+    "UX Design",
+    "UI Design",
+    "Responsive design",
+    "RTL design"
+  ],
+  "language": "Arabic & English",
+  "brand": {
+    "primary": "#09792D",
+    "accent": "#E8B84C",
+    "background": "#FFFFFF"
+  },
+  "overview": "Zainac Solar designs and installs solar energy systems for companies and large projects. We designed its Arabic-first corporate website, with an English switch, across desktop and mobile.",
+  "challenge": "Solar buyers are businesses making a large, long-term investment, so they need to see proof before they call. The site has to explain many solutions and services clearly in Arabic, right to left, without turning into a wall of technical text.",
+  "approach": "We organised the content into Solutions, Services, Projects and Resources, each with a list page and a detail page. The homepage moves from the offer to solutions, services, certifications, client reviews, project stories, FAQs and news, ending in a contact call. A company profile download and 'Contact us' button stay in the header, and the site also covers careers with job listings and an application form.",
+  "visual": "Fresh green and sunny yellow taken from the logo, with full-bleed solar farm photography and a petal-shaped photo grid inspired by the sun mark. Rounded pill buttons, a slanted green ticker band and bold Arabic headings keep it clean and readable.",
+  "highlights": [
+    "Arabic RTL layout with English switch",
+    "Solutions and services with detail pages",
+    "Project success stories with photos",
+    "Certifications and client reviews",
+    "Careers list and application form"
+  ],
+  "assets": [
+    {
+      "file": "cover.jpg",
+      "kind": "cover",
+      "page": "Homepage",
+      "alt": "Zainac Solar Arabic homepage hero over an aerial solar farm with the headline 'A more sustainable future'"
+    },
+    {
+      "file": "home-full.jpg",
+      "kind": "full",
+      "page": "Homepage",
+      "alt": "Full Zainac Solar homepage: stats, solutions, services, about, certifications, reviews, projects, FAQs, news and contact"
+    },
+    {
+      "file": "page-2.jpg",
+      "kind": "desktop",
+      "page": "Single Solution",
+      "alt": "Zainac Solar solution page for solar power plant systems with breadcrumb and green ticker band"
+    },
+    {
+      "file": "page-2-full.jpg",
+      "kind": "full",
+      "page": "Single Solution",
+      "alt": "Full Zainac Solar solution detail page"
+    },
+    {
+      "file": "page-3.jpg",
+      "kind": "desktop",
+      "page": "Projects",
+      "alt": "Zainac Solar projects page with installer hero and project photo cards"
+    },
+    {
+      "file": "mobile-1.jpg",
+      "kind": "mobile",
+      "page": "Homepage (mobile)",
+      "alt": "Zainac Solar mobile homepage hero in Arabic over a solar farm photo"
+    },
+    {
+      "file": "mobile-2.jpg",
+      "kind": "mobile",
+      "page": "About (mobile)",
+      "alt": "Zainac Solar mobile About page with petal-shaped photo grid and company intro in Arabic"
+    }
+  ],
+  "location": ""
+}

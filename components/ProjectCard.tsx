@@ -1,127 +1,84 @@
 "use client";
 
-import {
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useSpring,
-  useTransform,
-} from "framer-motion";
-import { useRef, type MouseEvent } from "react";
-import { accentVar, type Project } from "@/lib/projects";
-import { AssetView } from "./ui/AssetView";
+import type { Project } from "@/lib/projects";
 import { ArrowUpRight } from "./ui/Marks";
-import { easeOutExpo } from "@/lib/motion";
+import { BrowserFrame, PhoneFrame } from "./ui/Mockups";
 
+/**
+ * A project tile: the client's own brand colour as the stage, the homepage in
+ * a browser rising out of it, and a phone alongside when there's a mobile design.
+ */
 export function ProjectCard({
   project,
-  index,
   onOpen,
-  className = "",
+  wide = false,
 }: {
   project: Project;
-  index: number;
   onOpen: (slug: string, el: HTMLElement) => void;
-  className?: string;
+  /** Full-width tile: more stage, the phone gets room. */
+  wide?: boolean;
 }) {
-  const ref = useRef<HTMLButtonElement>(null);
-  const reduced = useReducedMotion();
-
-  /* A tilt small enough that you feel it more than you see it. */
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const rx = useSpring(useTransform(my, [-0.5, 0.5], [3, -3]), {
-    stiffness: 200,
-    damping: 24,
-  });
-  const ry = useSpring(useTransform(mx, [-0.5, 0.5], [-3.5, 3.5]), {
-    stiffness: 200,
-    damping: 24,
-  });
-
-  const onMove = (e: MouseEvent<HTMLButtonElement>) => {
-    if (reduced || !ref.current) return;
-    const r = ref.current.getBoundingClientRect();
-    mx.set((e.clientX - r.left) / r.width - 0.5);
-    my.set((e.clientY - r.top) / r.height - 0.5);
-  };
-
-  const reset = () => {
-    mx.set(0);
-    my.set(0);
-  };
-
+  const phone = project.mobile[0];
   return (
-    <motion.button
-      ref={ref}
+    <button
       type="button"
-      onClick={() => ref.current && onOpen(project.slug, ref.current)}
-      onMouseMove={onMove}
-      onMouseLeave={reset}
+      onClick={(e) => onOpen(project.slug, e.currentTarget)}
       data-cursor-target="view"
       aria-label={`Open case study: ${project.name}`}
-      className={`group relative block w-full text-left ${className}`}
-      initial={{ opacity: 0, y: reduced ? 0 : 34 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.8, ease: easeOutExpo, delay: (index % 2) * 0.08 }}
-      style={{ perspective: 1200 }}
+      className="group block w-full text-left"
     >
-      <motion.div
-        className={`relative overflow-hidden rounded-[1.5rem] bg-paper-2 md:rounded-[2rem] aspect-[4/3]`}
-        style={reduced ? undefined : { rotateX: rx, rotateY: ry }}
+      <div
+        className={`relative isolate overflow-hidden rounded-mark-lg ${
+          wide ? "aspect-[4/3] md:aspect-[21/10]" : "aspect-[4/3]"
+        }`}
+        style={{ backgroundColor: project.brand.primary }}
       >
-        <div className="absolute inset-0 transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035]">
-          <AssetView
-            asset={project.thumb}
-            accent={accentVar[project.accent]}
-            seed={index}
-            sizes="(max-width: 768px) 100vw, 50vw"
-            fill
-            showLabel={false}
-          />
-        </div>
-
-        {/* Hover arrow — lives in the corner, leans out on hover */}
-        <span
-          /* Always visible on touch, where there is no hover to reveal it. */
-          className="absolute right-4 top-4 z-10 grid size-11 place-items-center rounded-full bg-mark text-paper transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-focus-visible:opacity-100 md:right-5 md:top-5 md:opacity-0 md:group-hover:opacity-100"
+        {/* soft light so flat brand colours don't look like a swatch */}
+        <div
           aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-[radial-gradient(120%_80%_at_50%_0%,rgba(255,255,255,0.22),transparent_60%)]"
+        />
+        <div
+          className={`absolute inset-x-[8%] top-[10%] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-2 ${
+            wide ? "md:inset-x-[14%]" : ""
+          }`}
         >
-          <ArrowUpRight className="size-4 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          <BrowserFrame src={project.cover.src} alt={project.cover.alt} priority={wide} />
+        </div>
+        {phone && (
+          <div
+            className={`absolute bottom-[-6%] right-[5%] w-[22%] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-3 ${
+              wide ? "md:right-[9%] md:w-[15%]" : ""
+            }`}
+          >
+            <PhoneFrame src={phone.src} alt={phone.alt} />
+          </div>
+        )}
+        <span
+          aria-hidden="true"
+          className="absolute right-4 top-4 grid size-11 place-items-center rounded-full bg-paper text-ink transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] md:right-5 md:top-5 md:scale-75 md:opacity-0 md:group-hover:scale-100 md:group-hover:opacity-100"
+        >
+          <ArrowUpRight className="size-4" />
         </span>
-      </motion.div>
+      </div>
 
-      {/* Metadata — the line under the image does the work, not a card chrome */}
-      <div className="mt-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 md:mt-5">
-        <h3 className="font-display text-[clamp(1.5rem,2.4vw,2.125rem)] font-extrabold leading-none tracking-[-0.035em]">
-          {project.name}
-          {project.isPlaceholder && (
-            <span className="ml-3 align-middle rounded-full bg-mark-tint px-2.5 py-1 font-sans text-[0.6875rem] font-medium tracking-normal text-mark">
-              Placeholder
-            </span>
+      <div className="mt-5 flex items-start justify-between gap-6">
+        <div>
+          <h3 className="font-display text-[clamp(1.5rem,2.2vw,2rem)] font-bold leading-none tracking-[-0.025em]">
+            {project.name}
+          </h3>
+          <p className="mt-2 text-[0.9375rem] text-ink-3">{project.tagline}</p>
+        </div>
+        <p className="shrink-0 pt-1 text-right text-[0.8125rem] text-ink-3">
+          {project.platform}
+          {project.location && (
+            <>
+              <br />
+              {project.location.replace(/\s*\(.*\)$/, "")}
+            </>
           )}
-        </h3>
-        <p className="text-[0.875rem] text-ink-3">
-          {project.industry} · {project.platform}
         </p>
       </div>
-
-      <div className="mt-2 flex items-center justify-between gap-4">
-        <p className="text-[0.9375rem] text-ink-2">
-          {project.services.join(" · ")}
-        </p>
-        <span className="hidden items-center gap-1.5 text-[0.9375rem] text-ink-3 transition-colors group-hover:text-mark sm:flex">
-          View project
-          <ArrowUpRight className="size-3.5 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-        </span>
-      </div>
-
-      {/* underline that draws in on hover */}
-      <span
-        aria-hidden="true"
-        className="mt-4 block h-px w-full origin-left scale-x-0 bg-mark transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"
-      />
-    </motion.button>
+    </button>
   );
 }

@@ -1,0 +1,29 @@
+{
+  "slug": "asadtech",
+  "name": "Asadtech",
+  "tagline": "Corporate website for cooling and lifting solutions",
+  "industry": "Transport refrigeration & lifting equipment",
+  "location": "Saudi Arabia",
+  "platform": "Corporate website",
+  "services": ["UX Design", "UI Design", "Design system"],
+  "language": "English (Arabic switch in header)",
+  "brand": {"primary": "#494B98", "accent": "#12132A", "background": "#EDEDF5"},
+  "overview": "Asad Advanced Technologies makes and installs truck cooling units, cold rooms, tail lifters and spider cranes in Saudi Arabia. We designed its website for fleet owners and businesses that move food, medicine and other goods that need to stay cold.",
+  "challenge": "Asadtech covers several product lines, each with its own models and specs, for buyers in very different industries. The site needed to explain each line clearly and turn interest into a sales enquiry.",
+  "approach": "We grouped the offer under Our Solutions, with one detail page per line. Each page shows features, the industries it serves, a model list you can filter and expand for specs, warranty and installation details, downloads and a request-interest form. A projects page with category filters lists real installations by client.",
+  "visual": "An indigo and deep navy palette with pill buttons and a round arrow icon, set in a geometric sans with a script accent in the hero. Bold photography of trucks, cooling units and the Riyadh skyline, plus stat tiles and client logo walls, keeps it grounded in the product.",
+  "highlights": [
+    "Solution pages for each product line",
+    "Expandable model list with specs",
+    "Product applications by industry",
+    "Projects filtered by solution type",
+    "Datasheet, catalogue and brochure downloads"
+  ],
+  "assets": [
+    {"file": "cover.jpg", "kind": "cover", "page": "Homepage", "alt": "Asadtech homepage hero with a refrigerated truck in front of the Riyadh skyline"},
+    {"file": "home-full.jpg", "kind": "full", "page": "Homepage", "alt": "Asadtech homepage with about section, stats, solutions, client logos, projects and certificates"},
+    {"file": "page-2.jpg", "kind": "desktop", "page": "Cooling units service page", "alt": "Cooling units page hero with a refrigerated truck and a request interest button"},
+    {"file": "page-2-full.jpg", "kind": "full", "page": "Cooling units service page", "alt": "Full cooling units page with features, applications, model list, warranty, gallery and enquiry form"},
+    {"file": "page-3.jpg", "kind": "desktop", "page": "Projects", "alt": "Projects page with installers fitting a cooling unit and a filterable list of client projects"}
+  ]
+}

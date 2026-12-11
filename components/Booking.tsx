@@ -7,7 +7,7 @@ import { asset, site } from "@/lib/site";
 import { MarkButton } from "./ui/Button";
 import { ArrowUpRight } from "./ui/Marks";
 import { Reveal } from "./ui/Reveal";
-import { SectionLabel } from "./ui/SectionLabel";
+import { Dot, SectionHeader } from "./ui/SectionHeader";
 
 function Skeleton() {
   return (
@@ -33,7 +33,7 @@ const CalInline = dynamic(() => import("./CalInline"), {
 });
 
 const notes = [
-  "No giant briefing document required.",
+  "No giant briefing document needed.",
   "No sales presentation.",
   "Just a conversation.",
 ];
@@ -61,43 +61,28 @@ export function Booking() {
   return (
     <section
       id="lets-talk"
-      className="scroll-mt-24 py-24 md:py-32 lg:py-40"
+      className="scroll-mt-24 py-24 md:py-32"
       aria-labelledby="booking-title"
     >
       <div className="container-mark">
-        <Reveal>
-          <SectionLabel index="06">Let&rsquo;s talk</SectionLabel>
-        </Reveal>
-
-        <h2
+        <SectionHeader
+          index="06"
+          label="Let’s talk"
           id="booking-title"
-          className="mt-10 font-display text-[clamp(2.75rem,6.4vw,6.5rem)] font-extrabold leading-[0.78] tracking-[-0.05em]"
-        >
-          <Reveal as="span" className="relative block">
-            Your idea could be
-          </Reveal>
-          <Reveal
-            as="span"
-            delay={0.08}
-            className="stack-cut relative z-10 block text-mark"
-          >
-            our next favorite.
-          </Reveal>
-        </h2>
+          title={
+            <>
+              Your idea could be our next favourite project
+              <Dot />
+            </>
+          }
+        />
 
         <div className="mt-14 grid gap-y-10 md:mt-16 lg:grid-cols-12 lg:gap-x-10">
           {/* ---------- invitation ---------- */}
           <div className="lg:col-span-5">
             <Reveal delay={0.08}>
-              <p className="max-w-[46ch] text-lg leading-[1.5] text-ink-2 md:text-xl">
-                Got a startup idea? A product that needs some UX love? Or an
-                entire business process you&rsquo;re finally ready to digitalize?
-              </p>
-            </Reveal>
-
-            <Reveal delay={0.12}>
-              <p className="mt-6 text-lg font-medium md:text-xl">
-                Pick a time that works for you and tell us about it.
+              <p className="max-w-[30ch] font-display text-[clamp(1.5rem,2.2vw,2rem)] font-bold leading-[1.15] tracking-[-0.02em]">
+                Tell us about your idea. Pick a time that works for you.
               </p>
             </Reveal>
 
@@ -116,14 +101,14 @@ export function Booking() {
             </Reveal>
 
             <Reveal delay={0.2}>
-              <div className="mt-10 flex items-center gap-4 rounded-2xl bg-paper-2 p-4">
+              <div className="mt-10 flex items-center gap-4 rounded-mark bg-paper-2 p-4">
                 <Image
                   src={asset("/brand/avatar.png")}
                   alt="Mark Amir, founder of The Mark"
                   width={56}
                   height={56}
                   sizes="56px"
-                  className="size-14 shrink-0 rounded-xl bg-paper-3 object-cover"
+                  className="size-14 shrink-0 rounded-full bg-paper-3 object-cover"
                 />
                 <div>
                   <p className="text-[0.9375rem] font-medium">
@@ -150,7 +135,7 @@ export function Booking() {
           <Reveal delay={0.1} className="lg:col-span-7">
             <div
               ref={ref}
-              className="cal-embed-shell overflow-hidden rounded-[1.75rem] border border-line bg-paper md:rounded-[2.25rem]"
+              className="cal-embed-shell overflow-hidden rounded-mark border border-line bg-paper"
             >
               <div className="flex items-center justify-between gap-4 border-b border-line px-5 py-3.5">
                 <span className="text-[0.875rem] font-medium text-ink">Book a 30-min intro</span>

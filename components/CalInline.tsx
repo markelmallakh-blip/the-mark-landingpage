@@ -21,12 +21,12 @@ export default function CalInline() {
         cssVarsPerTheme: {
           light: {
             "cal-brand": "#2732fa",
-            "cal-bg": "#ecebe6",
-            "cal-bg-emphasis": "#e3e1db",
-            "cal-text": "#22292a",
-            "cal-text-emphasis": "#22292a",
-            "cal-border": "rgba(34,41,42,0.14)",
-            "cal-border-emphasis": "rgba(34,41,42,0.28)",
+            "cal-bg": "#ffffff",
+            "cal-bg-emphasis": "#f3f4f8",
+            "cal-text": "#0b0d1f",
+            "cal-text-emphasis": "#0b0d1f",
+            "cal-border": "rgba(11,13,31,0.09)",
+            "cal-border-emphasis": "rgba(11,13,31,0.2)",
           },
           dark: {},
         },

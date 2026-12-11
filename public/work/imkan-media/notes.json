@@ -1,0 +1,76 @@
+{
+  "slug": "imkan-media",
+  "name": "Imkan Media",
+  "tagline": "Arabic-first website for a marketing agency",
+  "industry": "Marketing & creative agency",
+  "location": "",
+  "platform": "Corporate website",
+  "services": [
+    "UX Design",
+    "UI Design",
+    "Responsive design",
+    "Wireframing",
+    "Moodboard"
+  ],
+  "language": "Arabic & English",
+  "brand": {
+    "primary": "#1F53F5",
+    "accent": "#0C2150",
+    "background": "#070707"
+  },
+  "overview": "Imkan Media is a marketing agency offering web design and development, brand identity, social media, paid ads and content production. The website is for business owners looking for an agency to grow their brand online.",
+  "challenge": "An agency site has to prove its quality through the site itself while explaining many different services clearly. It also has to read naturally in Arabic, right to left, without feeling like a translated template.",
+  "approach": "We designed the site right to left from the start, with one clear action, 'Start your project', repeated in the header, the hero and each page. Each service gets its own page that opens with a plain description and goes straight into real work samples. The portfolio can be filtered by service, and every project has its own detail page, so visitors can find work close to what they need.",
+  "visual": "A dark, near-black canvas with a strong electric blue for buttons, labels and glows, paired with bold Arabic display type. Website mockups sit in a curved 3D carousel in the hero, and the light pill navigation bar stands out against the dark header.",
+  "highlights": [
+    "Right-to-left Arabic layout with English switch",
+    "Curved 3D carousel of website work",
+    "Portfolio filtered by service type",
+    "Dedicated page for each service",
+    "'Start your project' CTA on every page"
+  ],
+  "assets": [
+    {
+      "file": "cover.jpg",
+      "kind": "cover",
+      "page": "Homepage",
+      "alt": "Imkan Media homepage hero in Arabic with a curved carousel of website mockups on a dark blue background"
+    },
+    {
+      "file": "home-full.jpg",
+      "kind": "full",
+      "page": "Homepage",
+      "alt": "Full Imkan Media homepage, top 9000px, showing services, work samples and company sections"
+    },
+    {
+      "file": "page-2.jpg",
+      "kind": "desktop",
+      "page": "Single service – Web development",
+      "alt": "Corporate website design and development service page with work samples below the intro"
+    },
+    {
+      "file": "page-2-full.jpg",
+      "kind": "full",
+      "page": "Single service – Web development",
+      "alt": "Full web development service page"
+    },
+    {
+      "file": "page-3.jpg",
+      "kind": "desktop",
+      "page": "Project list",
+      "alt": "Portfolio page with filter chips for each service category"
+    },
+    {
+      "file": "mobile-1.jpg",
+      "kind": "mobile",
+      "page": "Mobile homepage",
+      "alt": "Imkan Media mobile homepage hero with website carousel and Start your project button"
+    },
+    {
+      "file": "mobile-2.jpg",
+      "kind": "mobile",
+      "page": "Mobile about page",
+      "alt": "Mobile About page hero, 'your partner in building an effective digital presence'"
+    }
+  ]
+}

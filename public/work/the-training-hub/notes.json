@@ -1,0 +1,32 @@
+{
+  "slug": "the-training-hub",
+  "name": "The Training Hub",
+  "tagline": "Booking website for professional training programmes",
+  "industry": "Corporate training & education",
+  "location": "Egypt & Saudi Arabia (Cairo and Riyadh offices)",
+  "platform": "Booking website",
+  "services": ["UX Design", "UI Design", "Information architecture", "Responsive design", "Style guide"],
+  "language": "English",
+  "brand": { "primary": "#B22726", "accent": "#F5C518", "background": "#10171F" },
+  "overview": "The Training Hub is a training centre that runs professional courses, e-learning, consultation, business simulations and rentable training facilities. We designed its website so professionals and companies can find a programme, check dates and prices, and register for a seat.",
+  "challenge": "A training centre sells many similar-looking courses, each with several start dates, schedules and prices, alongside services that are not courses at all. Visitors need to compare programmes quickly and know exactly when, where and how much before they commit.",
+  "approach": "We mapped a sitemap first, splitting Training, Services, Hub Facilities, Media Center and My Account into clear branches. The programme list uses category filters, sorting and cards that show duration, next start date, extra dates and price up front. Each course page leads with a date picker and schedule summary, then overview, content, benefits, audience and registration terms, with a Register Your Seat form and a sticky Register Now bar.",
+  "visual": "A deep red and near-black palette with a rounded geometric sans, white pill navigation and small yellow tilted labels above each section heading. Real classroom photography, rounded image cards and clear price styling with strike-through offers keep the pages warm and easy to scan.",
+  "highlights": [
+    "Programme filters by category and sort",
+    "Course cards with seats-left and offer badges",
+    "Selectable start dates with schedule summary",
+    "Register Now and downloadable PDF brief",
+    "My Account with programmes, favourites and profile",
+    "Full mobile set with bottom-sheet course details"
+  ],
+  "assets": [
+    { "file": "cover.jpg", "kind": "cover", "page": "Homepage", "alt": "The Training Hub homepage hero on red, headline 'Empowering Skills for Tomorrow' beside classroom photos" },
+    { "file": "home-full.jpg", "kind": "full", "page": "Homepage", "alt": "Full Training Hub homepage: courses carousel, services, facilities, news, clients, accreditation, FAQs and tailored-course form" },
+    { "file": "page-2.jpg", "kind": "desktop", "page": "Training Programs", "alt": "Training programmes listing with category filter chips, sort menu and course cards showing price and dates" },
+    { "file": "page-2-full.jpg", "kind": "full", "page": "Training Programs", "alt": "Full training programmes listing page with a grid of course cards, contact banner and footer" },
+    { "file": "page-3.jpg", "kind": "desktop", "page": "Single Training", "alt": "Course detail page with available-date tabs, schedule summary, discounted price and Register Now button" },
+    { "file": "mobile-1.jpg", "kind": "mobile", "page": "Homepage (mobile)", "alt": "Mobile homepage hero with classroom photos, customer count and Explore Programs button" },
+    { "file": "mobile-2.jpg", "kind": "mobile", "page": "Single Training (mobile)", "alt": "Mobile course detail with breadcrumb, course photo, title and start and end dates" }
+  ]
+}

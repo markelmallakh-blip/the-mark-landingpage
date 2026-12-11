@@ -1,0 +1,58 @@
+{
+  "slug": "bosayla",
+  "name": "Bosayla",
+  "tagline": "Hair-care clinic website built around free consultations",
+  "industry": "Healthcare / hair-care clinic",
+  "location": "Egypt",
+  "platform": "Clinic website",
+  "services": [
+    "UX Design",
+    "UI Design",
+    "Wireframing",
+    "Moodboard",
+    "Design system"
+  ],
+  "language": "Arabic & English",
+  "brand": {
+    "primary": "#356F56",
+    "accent": "#F9B35B",
+    "background": "#FFFFFF"
+  },
+  "overview": "Bosayla is a medical hair-care clinic offering personalised treatment plans for hair loss and restoration. The website is for people worried about hair loss who want expert advice before committing to treatment.",
+  "challenge": "Hair loss is a sensitive subject, and people are wary of clinics that over-promise. The site has to build trust quickly and make the first step, sharing your situation with a specialist, feel simple and low-risk.",
+  "approach": "We built the whole site around one action: get a free consultation. It sits in the header, after every key section and on its own focused page, where visitors enter their details and upload hair photos from four set angles (front, back, side, top). The homepage explains the process in three numbered steps, then backs it up with the clinic's story, success-story before-and-afters, patient reviews, FAQs and media coverage.",
+  "visual": "A calm clinical palette of deep green and dark navy, warmed with a soft orange accent and cream section backgrounds. Clean sans-serif type, real doctor and patient photography in rounded cards, and a bilingual Bosayla / Arabic wordmark.",
+  "highlights": [
+    "Free consultation CTA on every section",
+    "Hair photo upload from four angles",
+    "Three-step treatment path explained",
+    "Before-and-after success stories",
+    "Patient reviews and media coverage"
+  ],
+  "assets": [
+    {
+      "file": "cover.jpg",
+      "kind": "cover",
+      "page": "Homepage",
+      "alt": "Bosyla homepage hero: 'A New Era Of Hair Care' with a doctor in consultation"
+    },
+    {
+      "file": "home-full.jpg",
+      "kind": "full",
+      "page": "Homepage",
+      "alt": "Full Bosyla homepage with treatment steps, clinic story, services, success stories, reviews, FAQs and media"
+    },
+    {
+      "file": "page-2.jpg",
+      "kind": "desktop",
+      "page": "Consultation form",
+      "alt": "Free consultation form with contact fields and hair photo upload from four angles"
+    },
+    {
+      "file": "page-3.jpg",
+      "kind": "desktop",
+      "page": "Homepage – treatment path section",
+      "alt": "Dark section explaining the three steps: free consultation, tailored plan, choose your plan"
+    }
+  ]
+}

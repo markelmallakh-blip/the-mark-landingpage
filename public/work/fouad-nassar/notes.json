@@ -1,0 +1,29 @@
+{
+  "slug": "fouad-nassar",
+  "name": "Fouad Nassar",
+  "tagline": "Car tires and batteries dealer website",
+  "industry": "Automotive retail (tires & batteries)",
+  "location": "Egypt",
+  "platform": "Corporate website",
+  "services": ["UX Design", "UI Design", "Moodboard"],
+  "language": "English",
+  "brand": {"primary": "#EC4F2C", "accent": "#FFFFFF", "background": "#000000"},
+  "overview": "Fouad Nassar sells car tires and batteries from major brands and runs an emergency road service called Fouad Nassar Pro. We designed a website that presents the full range and gets drivers and business buyers in touch fast.",
+  "challenge": "Tire and battery shoppers want to know quickly if the right size and brand is in stock, and what it costs. The business also has to sell a roadside service and a B2B offer without crowding the product pages.",
+  "approach": "We split the site into clear paths: Batteries, Tires, Fouad Nassar Pro and B2B Collaboration, each one tap from the header. The Tires page has a size finder (width, ratio, rim size) with a starting price, plus a 0% instalment offer, a brands wall and reviews. A phone button and Contact Us sit in the header on every page.",
+  "visual": "Dark, high-contrast pages with black backgrounds, bold wide display type and a single orange accent for actions. Large cut-out product shots of tires and batteries carry the design, set against warm orange glows.",
+  "highlights": [
+    "Tire size finder with starting price",
+    "Dedicated emergency road service page",
+    "0% instalment offer with bank partners",
+    "Brands wall: Pirelli, Michelin, Varta and more",
+    "Call button always in the header"
+  ],
+  "assets": [
+    {"file": "cover.jpg", "kind": "cover", "page": "Homepage", "alt": "Fouad Nassar homepage hero with a Varta battery and a tire on black, headline 'Your Reliable Partner for Car Batteries and Tires'"},
+    {"file": "home-full.jpg", "kind": "full", "page": "Homepage", "alt": "Full Fouad Nassar homepage: stats, road service video, battery range, tires, brands, reviews and instalment offer"},
+    {"file": "page-2.jpg", "kind": "desktop", "page": "Tires", "alt": "Tires page hero with close-up tread photo and 'Discover Quality Tires for Every Drive'"},
+    {"file": "page-2-full.jpg", "kind": "full", "page": "Tires", "alt": "Full Tires page with Pirelli section, tire size finder, features diagram, instalment offer, rims and brands"},
+    {"file": "page-3.jpg", "kind": "desktop", "page": "Fouad Nassar Pro", "alt": "Fouad Nassar Pro emergency road service page with a mechanic holding a tire and a Call Us Now button"}
+  ]
+}

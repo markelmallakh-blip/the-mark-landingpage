@@ -1,0 +1,755 @@
+[
+  {
+    "slug": "oscar-pet-shop",
+    "name": "Oscar Pet Shop",
+    "tagline": "Online pet store for Egypt and the UAE",
+    "industry": "Pet retail",
+    "location": "Egypt & UAE",
+    "platform": "E-commerce website",
+    "services": [
+      "UX Design",
+      "UI Design",
+      "Responsive design",
+      "Benchmarking",
+      "Email design",
+      "Design system"
+    ],
+    "language": "English",
+    "brand": {
+      "primary": "#2F52E0",
+      "accent": "#FFC347",
+      "background": "#FFFFFF"
+    },
+    "url": "",
+    "overview": "Oscar Pet Shop is an online store for dog, cat and bird owners, selling food, toys, accessories and care products. It serves shoppers in Egypt and the UAE, with prices in EGP or AED depending on the country picked.",
+    "challenge": "A pet store carries many near-identical products across several animals, brands, ages and sizes. Shoppers need to get to the right bag of food for their pet fast, in their own country and currency.",
+    "approach": "We organised the catalogue by pet first (Dogs, Cats, Birds), with mega-menu dropdowns and quick links for New Arrivals, Summer Collection, On Sale and Brands. Listing pages pair side filters for age, size and weight with sorting, and product cards let you add and change quantity without leaving the page. We then designed the full purchase path: product page with pet, age, size, weight and brand facts, cart, checkout, order confirmation, account, wishlist and order tracking states.",
+    "visual": "A bright, friendly look with a warm yellow and a strong blue on white, a rounded display font for headlines and soft pastel tiles behind pet photos and 3D illustrations. Components stay simple and repeatable: pill buttons, heart wishlist toggles and clear blue prices.",
+    "highlights": [
+      "Shop by pet: dogs, cats and birds",
+      "Country and currency switcher (EGP / AED)",
+      "Filters by age, size and weight",
+      "Add to cart straight from listings",
+      "Order tracking and wishlist in account"
+    ],
+    "cover": {
+      "src": "/work/oscar-pet-shop/cover.jpg",
+      "alt": "Oscar Pet Shop homepage hero: 'Everything Your Pet Deserves' with pet photos and a Shop Now button",
+      "label": "Homepage"
+    },
+    "full": {
+      "src": "/work/oscar-pet-shop/home-full.jpg",
+      "alt": "Full Oscar Pet Shop homepage with pet categories, best sellers, collections, brands and reviews",
+      "label": "Homepage"
+    },
+    "pages": [
+      {
+        "src": "/work/oscar-pet-shop/page-2.jpg",
+        "alt": "Wet food product listing with age and size filters and a sort menu",
+        "label": "Product list"
+      },
+      {
+        "src": "/work/oscar-pet-shop/page-3.jpg",
+        "alt": "Product page with gallery, product details, quantity and Add To Cart button",
+        "label": "Single product"
+      }
+    ],
+    "fulls": [
+      {
+        "src": "/work/oscar-pet-shop/page-2-full.jpg",
+        "alt": "Full product listing page with filters and a grid of products",
+        "label": "Product list"
+      }
+    ],
+    "mobile": [
+      {
+        "src": "/work/oscar-pet-shop/mobile-1.jpg",
+        "alt": "Oscar Pet Shop mobile homepage hero and Dogs category",
+        "label": "Mobile homepage"
+      },
+      {
+        "src": "/work/oscar-pet-shop/mobile-2.jpg",
+        "alt": "Mobile New Arrivals listing with filter and sort controls",
+        "label": "Mobile product list"
+      }
+    ]
+  },
+  {
+    "slug": "anoush-dahabiya",
+    "name": "Anoush Dahabiya",
+    "tagline": "Booking website for a Nile dahabiya cruise",
+    "industry": "Travel & hospitality",
+    "location": "Egypt",
+    "platform": "Booking website",
+    "services": [
+      "UX Design",
+      "UI Design",
+      "Wireframing",
+      "Responsive design",
+      "Email design",
+      "Design system"
+    ],
+    "language": "English",
+    "brand": {
+      "primary": "#A8774C",
+      "accent": "#131313",
+      "background": "#FAF3E0"
+    },
+    "url": "",
+    "overview": "Anoush Dahabiya runs small-boat cruises on the Nile between Luxor and Aswan. We designed its website so travellers can browse trips and suites, compare prices and book a stay online.",
+    "challenge": "A cruise booking mixes many choices at once: route, dates, stay type, room and guests. The site had to make those choices clear and show the price early, without losing the calm, premium feel of the trip.",
+    "approach": "We put a trip search bar (from, to, stay type, dates) in the homepage hero so booking starts on the first screen. Trips and rooms each get a list page and a detail page with a sticky price card, and checkout is a short form with a live booking summary. On mobile, room booking moves into a bottom sheet with plan cards and date slots that show when a sailing is fully booked.",
+    "visual": "Warm bronze buttons, near-black sections and cream panels sit around large Nile photography. A clean sans-serif with light display headings keeps it elegant, with small icon rows for trip facts like cities, sites, days and amenities.",
+    "highlights": [
+      "Trip search in the homepage hero",
+      "Sticky price card with Book Now",
+      "One-way or round-trip plan options",
+      "Date slots that flag fully booked sailings",
+      "Short checkout with live booking summary"
+    ],
+    "cover": {
+      "src": "/work/anoush-dahabiya/cover.jpg",
+      "alt": "Anoush Dahabiya homepage hero with a Nile landscape and a trip search bar",
+      "label": "Homepage"
+    },
+    "full": {
+      "src": "/work/anoush-dahabiya/home-full.jpg",
+      "alt": "Full Anoush Dahabiya homepage with trips, suites, why-book section, guest reviews and articles",
+      "label": "Homepage"
+    },
+    "pages": [
+      {
+        "src": "/work/anoush-dahabiya/page-2.jpg",
+        "alt": "Trips list page with a search bar and trip cards showing route, duration and price per person",
+        "label": "Trips list"
+      },
+      {
+        "src": "/work/anoush-dahabiya/page-3.jpg",
+        "alt": "Double Room detail page with amenities, room photo and a booking card with total price",
+        "label": "Room detail"
+      }
+    ],
+    "fulls": [
+      {
+        "src": "/work/anoush-dahabiya/page-2-full.jpg",
+        "alt": "Full trips list page with Nile trips, more Egypt trips and a custom trip request",
+        "label": "Trips list"
+      }
+    ],
+    "mobile": [
+      {
+        "src": "/work/anoush-dahabiya/mobile-1.jpg",
+        "alt": "Mobile room picker with tabs for each suite, amenities, photo and Book Now button",
+        "label": "Mobile homepage – rooms"
+      },
+      {
+        "src": "/work/anoush-dahabiya/mobile-2.jpg",
+        "alt": "Mobile booking bottom sheet with plan cards and date slots, one marked fully booked",
+        "label": "Mobile room booking sheet"
+      }
+    ]
+  },
+  {
+    "slug": "the-training-hub",
+    "name": "The Training Hub",
+    "tagline": "Booking website for professional training programmes",
+    "industry": "Corporate training & education",
+    "location": "Egypt & Saudi Arabia (Cairo and Riyadh offices)",
+    "platform": "Booking website",
+    "services": [
+      "UX Design",
+      "UI Design",
+      "Information architecture",
+      "Responsive design",
+      "Style guide"
+    ],
+    "language": "English",
+    "brand": {
+      "primary": "#B22726",
+      "accent": "#F5C518",
+      "background": "#10171F"
+    },
+    "url": "",
+    "overview": "The Training Hub is a training centre that runs professional courses, e-learning, consultation, business simulations and rentable training facilities. We designed its website so professionals and companies can find a programme, check dates and prices, and register for a seat.",
+    "challenge": "A training centre sells many similar-looking courses, each with several start dates, schedules and prices, alongside services that are not courses at all. Visitors need to compare programmes quickly and know exactly when, where and how much before they commit.",
+    "approach": "We mapped a sitemap first, splitting Training, Services, Hub Facilities, Media Center and My Account into clear branches. The programme list uses category filters, sorting and cards that show duration, next start date, extra dates and price up front. Each course page leads with a date picker and schedule summary, then overview, content, benefits, audience and registration terms, with a Register Your Seat form and a sticky Register Now bar.",
+    "visual": "A deep red and near-black palette with a rounded geometric sans, white pill navigation and small yellow tilted labels above each section heading. Real classroom photography, rounded image cards and clear price styling with strike-through offers keep the pages warm and easy to scan.",
+    "highlights": [
+      "Programme filters by category and sort",
+      "Course cards with seats-left and offer badges",
+      "Selectable start dates with schedule summary",
+      "Register Now and downloadable PDF brief",
+      "My Account with programmes, favourites and profile",
+      "Full mobile set with bottom-sheet course details"
+    ],
+    "cover": {
+      "src": "/work/the-training-hub/cover.jpg",
+      "alt": "The Training Hub homepage hero on red, headline 'Empowering Skills for Tomorrow' beside classroom photos",
+      "label": "Homepage"
+    },
+    "full": {
+      "src": "/work/the-training-hub/home-full.jpg",
+      "alt": "Full Training Hub homepage: courses carousel, services, facilities, news, clients, accreditation, FAQs and tailored-course form",
+      "label": "Homepage"
+    },
+    "pages": [
+      {
+        "src": "/work/the-training-hub/page-2.jpg",
+        "alt": "Training programmes listing with category filter chips, sort menu and course cards showing price and dates",
+        "label": "Training Programs"
+      },
+      {
+        "src": "/work/the-training-hub/page-3.jpg",
+        "alt": "Course detail page with available-date tabs, schedule summary, discounted price and Register Now button",
+        "label": "Single Training"
+      }
+    ],
+    "fulls": [
+      {
+        "src": "/work/the-training-hub/page-2-full.jpg",
+        "alt": "Full training programmes listing page with a grid of course cards, contact banner and footer",
+        "label": "Training Programs"
+      }
+    ],
+    "mobile": [
+      {
+        "src": "/work/the-training-hub/mobile-1.jpg",
+        "alt": "Mobile homepage hero with classroom photos, customer count and Explore Programs button",
+        "label": "Homepage (mobile)"
+      },
+      {
+        "src": "/work/the-training-hub/mobile-2.jpg",
+        "alt": "Mobile course detail with breadcrumb, course photo, title and start and end dates",
+        "label": "Single Training (mobile)"
+      }
+    ]
+  },
+  {
+    "slug": "imkan-media",
+    "name": "Imkan Media",
+    "tagline": "Arabic-first website for a marketing agency",
+    "industry": "Marketing & creative agency",
+    "location": "",
+    "platform": "Corporate website",
+    "services": [
+      "UX Design",
+      "UI Design",
+      "Responsive design",
+      "Wireframing",
+      "Moodboard"
+    ],
+    "language": "Arabic & English",
+    "brand": {
+      "primary": "#1F53F5",
+      "accent": "#0C2150",
+      "background": "#070707"
+    },
+    "url": "",
+    "overview": "Imkan Media is a marketing agency offering web design and development, brand identity, social media, paid ads and content production. The website is for business owners looking for an agency to grow their brand online.",
+    "challenge": "An agency site has to prove its quality through the site itself while explaining many different services clearly. It also has to read naturally in Arabic, right to left, without feeling like a translated template.",
+    "approach": "We designed the site right to left from the start, with one clear action, 'Start your project', repeated in the header, the hero and each page. Each service gets its own page that opens with a plain description and goes straight into real work samples. The portfolio can be filtered by service, and every project has its own detail page, so visitors can find work close to what they need.",
+    "visual": "A dark, near-black canvas with a strong electric blue for buttons, labels and glows, paired with bold Arabic display type. Website mockups sit in a curved 3D carousel in the hero, and the light pill navigation bar stands out against the dark header.",
+    "highlights": [
+      "Right-to-left Arabic layout with English switch",
+      "Curved 3D carousel of website work",
+      "Portfolio filtered by service type",
+      "Dedicated page for each service",
+      "'Start your project' CTA on every page"
+    ],
+    "cover": {
+      "src": "/work/imkan-media/cover.jpg",
+      "alt": "Imkan Media homepage hero in Arabic with a curved carousel of website mockups on a dark blue background",
+      "label": "Homepage"
+    },
+    "full": {
+      "src": "/work/imkan-media/home-full.jpg",
+      "alt": "Full Imkan Media homepage, top 9000px, showing services, work samples and company sections",
+      "label": "Homepage"
+    },
+    "pages": [
+      {
+        "src": "/work/imkan-media/page-2.jpg",
+        "alt": "Corporate website design and development service page with work samples below the intro",
+        "label": "Single service – Web development"
+      },
+      {
+        "src": "/work/imkan-media/page-3.jpg",
+        "alt": "Portfolio page with filter chips for each service category",
+        "label": "Project list"
+      }
+    ],
+    "fulls": [
+      {
+        "src": "/work/imkan-media/page-2-full.jpg",
+        "alt": "Full web development service page",
+        "label": "Single service – Web development"
+      }
+    ],
+    "mobile": [
+      {
+        "src": "/work/imkan-media/mobile-1.jpg",
+        "alt": "Imkan Media mobile homepage hero with website carousel and Start your project button",
+        "label": "Mobile homepage"
+      },
+      {
+        "src": "/work/imkan-media/mobile-2.jpg",
+        "alt": "Mobile About page hero, 'your partner in building an effective digital presence'",
+        "label": "Mobile about page"
+      }
+    ]
+  },
+  {
+    "slug": "sunbeam",
+    "name": "Sunbeam Spaces",
+    "tagline": "Website for an interior design studio",
+    "industry": "Interior design & architecture",
+    "location": "Egypt",
+    "platform": "Studio website",
+    "services": [
+      "UX Design",
+      "UI Design",
+      "Responsive design",
+      "Front-end build"
+    ],
+    "language": "English",
+    "brand": {
+      "primary": "#2C2929",
+      "accent": "#B4532F",
+      "background": "#F5F3F0"
+    },
+    "url": "https://markelmallakh-blip.github.io/Sunbeam/",
+    "overview": "Sunbeam Design Studio, founded by Lina Magdy, designs residential and commercial interiors across Egypt, from villas and apartments to restaurants, clinics and clubhouses. We designed and built its website to show that work and turn visitors into consultation calls.",
+    "challenge": "An interior studio is judged on its photography first, but clients also need to know what the studio actually does, how fees work and how to start. The site had to stay quiet enough for the spaces to lead, while still answering those questions before someone books.",
+    "approach": "We kept the homepage to one clear story: a full-screen film, the founder, three services, a project carousel tagged by type and location, the developers the studio has worked with, and an FAQ that answers fees, timelines and working abroad. It ends in a booking calendar, so a visitor can pick a consultation slot without leaving the page.",
+    "visual": "A warm off-white and charcoal palette with one rust accent, light geometric type and generous spacing. Large, full-bleed interior renders carry the page, with thin outlined buttons that stay out of their way.",
+    "highlights": [
+      "Full-screen film hero",
+      "Projects tagged by type and location",
+      "Client logo strip of Egyptian developers",
+      "FAQ covering fees, timelines and abroad",
+      "Built-in consultation booking calendar"
+    ],
+    "cover": {
+      "src": "/work/sunbeam/cover.jpg",
+      "alt": "Sunbeam Spaces homepage hero, 'Spaces Composed in Quiet Light' over a wooden pergola",
+      "label": "Homepage"
+    },
+    "full": {
+      "src": "/work/sunbeam/home-full.jpg",
+      "alt": "Full Sunbeam homepage: founder story, services, selected projects, partner logos, FAQs, blog and booking",
+      "label": "Homepage"
+    },
+    "pages": [
+      {
+        "src": "/work/sunbeam/page-2.jpg",
+        "alt": "Selected projects carousel with Sodic Villette, Baxters Restaurant and LA7 Zoya Clubhouse",
+        "label": "Selected projects"
+      },
+      {
+        "src": "/work/sunbeam/page-3.jpg",
+        "alt": "Consultation booking section with calendar and time slots",
+        "label": "Consultation booking"
+      }
+    ],
+    "fulls": [],
+    "mobile": [
+      {
+        "src": "/work/sunbeam/mobile-1.jpg",
+        "alt": "Sunbeam mobile homepage hero",
+        "label": "Homepage (mobile)"
+      },
+      {
+        "src": "/work/sunbeam/mobile-2.jpg",
+        "alt": "Sunbeam mobile consultation booking with calendar",
+        "label": "Booking (mobile)"
+      }
+    ]
+  },
+  {
+    "slug": "zainac",
+    "name": "Zainac Solar",
+    "tagline": "Corporate website for a solar energy company",
+    "industry": "Solar energy",
+    "location": "",
+    "platform": "Corporate website",
+    "services": [
+      "UX Design",
+      "UI Design",
+      "Responsive design",
+      "RTL design"
+    ],
+    "language": "Arabic & English",
+    "brand": {
+      "primary": "#09792D",
+      "accent": "#E8B84C",
+      "background": "#FFFFFF"
+    },
+    "url": "",
+    "overview": "Zainac Solar designs and installs solar energy systems for companies and large projects. We designed its Arabic-first corporate website, with an English switch, across desktop and mobile.",
+    "challenge": "Solar buyers are businesses making a large, long-term investment, so they need to see proof before they call. The site has to explain many solutions and services clearly in Arabic, right to left, without turning into a wall of technical text.",
+    "approach": "We organised the content into Solutions, Services, Projects and Resources, each with a list page and a detail page. The homepage moves from the offer to solutions, services, certifications, client reviews, project stories, FAQs and news, ending in a contact call. A company profile download and 'Contact us' button stay in the header, and the site also covers careers with job listings and an application form.",
+    "visual": "Fresh green and sunny yellow taken from the logo, with full-bleed solar farm photography and a petal-shaped photo grid inspired by the sun mark. Rounded pill buttons, a slanted green ticker band and bold Arabic headings keep it clean and readable.",
+    "highlights": [
+      "Arabic RTL layout with English switch",
+      "Solutions and services with detail pages",
+      "Project success stories with photos",
+      "Certifications and client reviews",
+      "Careers list and application form"
+    ],
+    "cover": {
+      "src": "/work/zainac/cover.jpg",
+      "alt": "Zainac Solar Arabic homepage hero over an aerial solar farm with the headline 'A more sustainable future'",
+      "label": "Homepage"
+    },
+    "full": {
+      "src": "/work/zainac/home-full.jpg",
+      "alt": "Full Zainac Solar homepage: stats, solutions, services, about, certifications, reviews, projects, FAQs, news and contact",
+      "label": "Homepage"
+    },
+    "pages": [
+      {
+        "src": "/work/zainac/page-2.jpg",
+        "alt": "Zainac Solar solution page for solar power plant systems with breadcrumb and green ticker band",
+        "label": "Single Solution"
+      },
+      {
+        "src": "/work/zainac/page-3.jpg",
+        "alt": "Zainac Solar projects page with installer hero and project photo cards",
+        "label": "Projects"
+      }
+    ],
+    "fulls": [
+      {
+        "src": "/work/zainac/page-2-full.jpg",
+        "alt": "Full Zainac Solar solution detail page",
+        "label": "Single Solution"
+      }
+    ],
+    "mobile": [
+      {
+        "src": "/work/zainac/mobile-1.jpg",
+        "alt": "Zainac Solar mobile homepage hero in Arabic over a solar farm photo",
+        "label": "Homepage (mobile)"
+      },
+      {
+        "src": "/work/zainac/mobile-2.jpg",
+        "alt": "Zainac Solar mobile About page with petal-shaped photo grid and company intro in Arabic",
+        "label": "About (mobile)"
+      }
+    ]
+  },
+  {
+    "slug": "bosayla",
+    "name": "Bosayla",
+    "tagline": "Hair-care clinic website built around free consultations",
+    "industry": "Healthcare / hair-care clinic",
+    "location": "Egypt",
+    "platform": "Clinic website",
+    "services": [
+      "UX Design",
+      "UI Design",
+      "Wireframing",
+      "Moodboard",
+      "Design system"
+    ],
+    "language": "Arabic & English",
+    "brand": {
+      "primary": "#356F56",
+      "accent": "#F9B35B",
+      "background": "#FFFFFF"
+    },
+    "url": "",
+    "overview": "Bosayla is a medical hair-care clinic offering personalised treatment plans for hair loss and restoration. The website is for people worried about hair loss who want expert advice before committing to treatment.",
+    "challenge": "Hair loss is a sensitive subject, and people are wary of clinics that over-promise. The site has to build trust quickly and make the first step, sharing your situation with a specialist, feel simple and low-risk.",
+    "approach": "We built the whole site around one action: get a free consultation. It sits in the header, after every key section and on its own focused page, where visitors enter their details and upload hair photos from four set angles (front, back, side, top). The homepage explains the process in three numbered steps, then backs it up with the clinic's story, success-story before-and-afters, patient reviews, FAQs and media coverage.",
+    "visual": "A calm clinical palette of deep green and dark navy, warmed with a soft orange accent and cream section backgrounds. Clean sans-serif type, real doctor and patient photography in rounded cards, and a bilingual Bosayla / Arabic wordmark.",
+    "highlights": [
+      "Free consultation CTA on every section",
+      "Hair photo upload from four angles",
+      "Three-step treatment path explained",
+      "Before-and-after success stories",
+      "Patient reviews and media coverage"
+    ],
+    "cover": {
+      "src": "/work/bosayla/cover.jpg",
+      "alt": "Bosyla homepage hero: 'A New Era Of Hair Care' with a doctor in consultation",
+      "label": "Homepage"
+    },
+    "full": {
+      "src": "/work/bosayla/home-full.jpg",
+      "alt": "Full Bosyla homepage with treatment steps, clinic story, services, success stories, reviews, FAQs and media",
+      "label": "Homepage"
+    },
+    "pages": [
+      {
+        "src": "/work/bosayla/page-2.jpg",
+        "alt": "Free consultation form with contact fields and hair photo upload from four angles",
+        "label": "Consultation form"
+      },
+      {
+        "src": "/work/bosayla/page-3.jpg",
+        "alt": "Dark section explaining the three steps: free consultation, tailored plan, choose your plan",
+        "label": "Homepage – treatment path section"
+      }
+    ],
+    "fulls": [],
+    "mobile": []
+  },
+  {
+    "slug": "zilal",
+    "name": "Zilal",
+    "tagline": "Corporate website for a Saudi refrigeration company",
+    "industry": "Refrigeration & cooling",
+    "location": "Saudi Arabia",
+    "platform": "Corporate website",
+    "services": [
+      "UX Design",
+      "UI Design",
+      "Design system"
+    ],
+    "language": "English (Arabic switch in header)",
+    "brand": {
+      "primary": "#1E448D",
+      "accent": "#DB4E32",
+      "background": "#F2F3F5"
+    },
+    "url": "",
+    "overview": "Zilal Cooling & Trading supplies refrigeration equipment and builds cooling systems for supermarkets, cold stores and industry in Saudi Arabia. We designed its website for engineers and buyers who need to find the right product, see past work and ask for a quote.",
+    "challenge": "Zilal sells both parts and full systems, so the site has to serve someone looking up a compressor spec and someone planning a cold room. Technical detail had to be easy to scan without burying the quote request.",
+    "approach": "We split the site into clear paths: products, solutions, projects and spare parts, each with a list and a detail page. Product pages run from a short overview to key features, a specs table, partner brands and downloadable datasheets, then end in a quote form. Project pages lead with a client and photo so proof of work is up front.",
+    "visual": "A deep blue palette with a strong orange-red for actions, condensed bold headings and clean body text. Real equipment and site photography, angled image crops and partner logos give it an industrial, trustworthy look.",
+    "highlights": [
+      "Separate paths for products, solutions, projects",
+      "Technical specs table on product pages",
+      "Downloadable datasheets, manuals and CAD files",
+      "Quote form at the end of every product",
+      "Partner brand logos as trust signals"
+    ],
+    "cover": {
+      "src": "/work/zilal/cover.jpg",
+      "alt": "Zilal homepage hero with a refrigeration unit and the headline Precision Cooling Solutions For Every Scale",
+      "label": "Homepage"
+    },
+    "full": {
+      "src": "/work/zilal/home-full.jpg",
+      "alt": "Zilal homepage with company stats, partner logos, products, solutions and projects",
+      "label": "Homepage"
+    },
+    "pages": [
+      {
+        "src": "/work/zilal/page-2.jpg",
+        "alt": "Product page for semi-hermetic reciprocating compressors with feature tags and a quote button",
+        "label": "Product detail"
+      },
+      {
+        "src": "/work/zilal/page-3.jpg",
+        "alt": "Project page for a supermarket refrigeration job with client logo over a cold storage photo",
+        "label": "Project detail"
+      }
+    ],
+    "fulls": [
+      {
+        "src": "/work/zilal/page-2-full.jpg",
+        "alt": "Full product page with overview, key features, specs table, partner brands, downloads and quote form",
+        "label": "Product detail"
+      }
+    ],
+    "mobile": []
+  },
+  {
+    "slug": "asadtech",
+    "name": "Asadtech",
+    "tagline": "Corporate website for cooling and lifting solutions",
+    "industry": "Transport refrigeration & lifting equipment",
+    "location": "Saudi Arabia",
+    "platform": "Corporate website",
+    "services": [
+      "UX Design",
+      "UI Design",
+      "Design system"
+    ],
+    "language": "English (Arabic switch in header)",
+    "brand": {
+      "primary": "#494B98",
+      "accent": "#12132A",
+      "background": "#EDEDF5"
+    },
+    "url": "",
+    "overview": "Asad Advanced Technologies makes and installs truck cooling units, cold rooms, tail lifters and spider cranes in Saudi Arabia. We designed its website for fleet owners and businesses that move food, medicine and other goods that need to stay cold.",
+    "challenge": "Asadtech covers several product lines, each with its own models and specs, for buyers in very different industries. The site needed to explain each line clearly and turn interest into a sales enquiry.",
+    "approach": "We grouped the offer under Our Solutions, with one detail page per line. Each page shows features, the industries it serves, a model list you can filter and expand for specs, warranty and installation details, downloads and a request-interest form. A projects page with category filters lists real installations by client.",
+    "visual": "An indigo and deep navy palette with pill buttons and a round arrow icon, set in a geometric sans with a script accent in the hero. Bold photography of trucks, cooling units and the Riyadh skyline, plus stat tiles and client logo walls, keeps it grounded in the product.",
+    "highlights": [
+      "Solution pages for each product line",
+      "Expandable model list with specs",
+      "Product applications by industry",
+      "Projects filtered by solution type",
+      "Datasheet, catalogue and brochure downloads"
+    ],
+    "cover": {
+      "src": "/work/asadtech/cover.jpg",
+      "alt": "Asadtech homepage hero with a refrigerated truck in front of the Riyadh skyline",
+      "label": "Homepage"
+    },
+    "full": {
+      "src": "/work/asadtech/home-full.jpg",
+      "alt": "Asadtech homepage with about section, stats, solutions, client logos, projects and certificates",
+      "label": "Homepage"
+    },
+    "pages": [
+      {
+        "src": "/work/asadtech/page-2.jpg",
+        "alt": "Cooling units page hero with a refrigerated truck and a request interest button",
+        "label": "Cooling units service page"
+      },
+      {
+        "src": "/work/asadtech/page-3.jpg",
+        "alt": "Projects page with installers fitting a cooling unit and a filterable list of client projects",
+        "label": "Projects"
+      }
+    ],
+    "fulls": [
+      {
+        "src": "/work/asadtech/page-2-full.jpg",
+        "alt": "Full cooling units page with features, applications, model list, warranty, gallery and enquiry form",
+        "label": "Cooling units service page"
+      }
+    ],
+    "mobile": []
+  },
+  {
+    "slug": "fouad-nassar",
+    "name": "Fouad Nassar",
+    "tagline": "Car tires and batteries dealer website",
+    "industry": "Automotive retail (tires & batteries)",
+    "location": "Egypt",
+    "platform": "Corporate website",
+    "services": [
+      "UX Design",
+      "UI Design",
+      "Moodboard"
+    ],
+    "language": "English",
+    "brand": {
+      "primary": "#EC4F2C",
+      "accent": "#FFFFFF",
+      "background": "#000000"
+    },
+    "url": "",
+    "overview": "Fouad Nassar sells car tires and batteries from major brands and runs an emergency road service called Fouad Nassar Pro. We designed a website that presents the full range and gets drivers and business buyers in touch fast.",
+    "challenge": "Tire and battery shoppers want to know quickly if the right size and brand is in stock, and what it costs. The business also has to sell a roadside service and a B2B offer without crowding the product pages.",
+    "approach": "We split the site into clear paths: Batteries, Tires, Fouad Nassar Pro and B2B Collaboration, each one tap from the header. The Tires page has a size finder (width, ratio, rim size) with a starting price, plus a 0% instalment offer, a brands wall and reviews. A phone button and Contact Us sit in the header on every page.",
+    "visual": "Dark, high-contrast pages with black backgrounds, bold wide display type and a single orange accent for actions. Large cut-out product shots of tires and batteries carry the design, set against warm orange glows.",
+    "highlights": [
+      "Tire size finder with starting price",
+      "Dedicated emergency road service page",
+      "0% instalment offer with bank partners",
+      "Brands wall: Pirelli, Michelin, Varta and more",
+      "Call button always in the header"
+    ],
+    "cover": {
+      "src": "/work/fouad-nassar/cover.jpg",
+      "alt": "Fouad Nassar homepage hero with a Varta battery and a tire on black, headline 'Your Reliable Partner for Car Batteries and Tires'",
+      "label": "Homepage"
+    },
+    "full": {
+      "src": "/work/fouad-nassar/home-full.jpg",
+      "alt": "Full Fouad Nassar homepage: stats, road service video, battery range, tires, brands, reviews and instalment offer",
+      "label": "Homepage"
+    },
+    "pages": [
+      {
+        "src": "/work/fouad-nassar/page-2.jpg",
+        "alt": "Tires page hero with close-up tread photo and 'Discover Quality Tires for Every Drive'",
+        "label": "Tires"
+      },
+      {
+        "src": "/work/fouad-nassar/page-3.jpg",
+        "alt": "Fouad Nassar Pro emergency road service page with a mechanic holding a tire and a Call Us Now button",
+        "label": "Fouad Nassar Pro"
+      }
+    ],
+    "fulls": [
+      {
+        "src": "/work/fouad-nassar/page-2-full.jpg",
+        "alt": "Full Tires page with Pirelli section, tire size finder, features diagram, instalment offer, rims and brands",
+        "label": "Tires"
+      }
+    ],
+    "mobile": []
+  },
+  {
+    "slug": "animarise",
+    "name": "Animarise",
+    "tagline": "Website for a logo animation studio",
+    "industry": "Animation & motion design",
+    "location": "",
+    "platform": "Portfolio website",
+    "services": [
+      "UX Design",
+      "UI Design",
+      "Responsive design",
+      "Email design",
+      "Moodboard"
+    ],
+    "language": "English",
+    "brand": {
+      "primary": "#083B96",
+      "accent": "#FE7024",
+      "background": "#F1F4F9"
+    },
+    "url": "",
+    "overview": "Animarise is a creative studio that makes logo animations, explainer videos, UI animations and social content for brands. We designed its portfolio website, from homepage to project pages, on desktop and mobile.",
+    "challenge": "An animation studio is judged on its motion work, but a website has to sell that work through stills and short previews. Visitors also need to find the right service and the right example quickly before they reach out.",
+    "approach": "We built the site around the portfolio: a filterable project grid with keyword search and tabs per service, and single project pages that lead with the video. Each service has its own page, and a 'Let's Talk' action sits in the header and on every major section. We added a blog, FAQs, contact pop-up and a 404 page to cover the full site.",
+    "visual": "A clean light layout with deep blue type and buttons, warm orange and yellow highlights, and rounded cards. Hand-drawn line illustrations for services and the asterisk logo mark, reused as an image mask in the hero, give it a playful feel.",
+    "highlights": [
+      "Portfolio filters by service with search",
+      "Project pages lead with the video",
+      "Illustrated service cards",
+      "Reviews carousel and studio numbers",
+      "Mobile layouts for every page"
+    ],
+    "cover": {
+      "src": "/work/animarise/cover.jpg",
+      "alt": "Animarise homepage hero 'Bring Your Ideas To Life With Animation' with photos masked in the asterisk logo shape",
+      "label": "Homepage"
+    },
+    "full": {
+      "src": "/work/animarise/home-full.jpg",
+      "alt": "Full Animarise homepage: about, showreel, services, case studies, reviews, numbers, blog and newsletter",
+      "label": "Homepage"
+    },
+    "pages": [
+      {
+        "src": "/work/animarise/page-2.jpg",
+        "alt": "Animarise portfolio page 'Work That Speaks' with search and service filter tabs",
+        "label": "Portfolio"
+      },
+      {
+        "src": "/work/animarise/page-3.jpg",
+        "alt": "Tree of Life Animation project page with breadcrumb, like and share buttons and a video preview",
+        "label": "Single Project"
+      }
+    ],
+    "fulls": [
+      {
+        "src": "/work/animarise/page-2-full.jpg",
+        "alt": "Full Animarise portfolio page with project grid",
+        "label": "Portfolio"
+      }
+    ],
+    "mobile": [
+      {
+        "src": "/work/animarise/mobile-1.jpg",
+        "alt": "Animarise mobile homepage hero with full-width Let's Talk and View Portfolio buttons",
+        "label": "Homepage (mobile)"
+      },
+      {
+        "src": "/work/animarise/mobile-2.jpg",
+        "alt": "Animarise mobile project page for Tree of Life Animation with video preview and project overview",
+        "label": "Single Project (mobile)"
+      }
+    ]
+  }
+]

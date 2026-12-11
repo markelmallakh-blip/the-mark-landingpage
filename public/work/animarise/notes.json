@@ -1,0 +1,76 @@
+{
+  "slug": "animarise",
+  "name": "Animarise",
+  "tagline": "Website for a logo animation studio",
+  "industry": "Animation & motion design",
+  "platform": "Portfolio website",
+  "services": [
+    "UX Design",
+    "UI Design",
+    "Responsive design",
+    "Email design",
+    "Moodboard"
+  ],
+  "language": "English",
+  "brand": {
+    "primary": "#083B96",
+    "accent": "#FE7024",
+    "background": "#F1F4F9"
+  },
+  "overview": "Animarise is a creative studio that makes logo animations, explainer videos, UI animations and social content for brands. We designed its portfolio website, from homepage to project pages, on desktop and mobile.",
+  "challenge": "An animation studio is judged on its motion work, but a website has to sell that work through stills and short previews. Visitors also need to find the right service and the right example quickly before they reach out.",
+  "approach": "We built the site around the portfolio: a filterable project grid with keyword search and tabs per service, and single project pages that lead with the video. Each service has its own page, and a 'Let's Talk' action sits in the header and on every major section. We added a blog, FAQs, contact pop-up and a 404 page to cover the full site.",
+  "visual": "A clean light layout with deep blue type and buttons, warm orange and yellow highlights, and rounded cards. Hand-drawn line illustrations for services and the asterisk logo mark, reused as an image mask in the hero, give it a playful feel.",
+  "highlights": [
+    "Portfolio filters by service with search",
+    "Project pages lead with the video",
+    "Illustrated service cards",
+    "Reviews carousel and studio numbers",
+    "Mobile layouts for every page"
+  ],
+  "assets": [
+    {
+      "file": "cover.jpg",
+      "kind": "cover",
+      "page": "Homepage",
+      "alt": "Animarise homepage hero 'Bring Your Ideas To Life With Animation' with photos masked in the asterisk logo shape"
+    },
+    {
+      "file": "home-full.jpg",
+      "kind": "full",
+      "page": "Homepage",
+      "alt": "Full Animarise homepage: about, showreel, services, case studies, reviews, numbers, blog and newsletter"
+    },
+    {
+      "file": "page-2.jpg",
+      "kind": "desktop",
+      "page": "Portfolio",
+      "alt": "Animarise portfolio page 'Work That Speaks' with search and service filter tabs"
+    },
+    {
+      "file": "page-2-full.jpg",
+      "kind": "full",
+      "page": "Portfolio",
+      "alt": "Full Animarise portfolio page with project grid"
+    },
+    {
+      "file": "page-3.jpg",
+      "kind": "desktop",
+      "page": "Single Project",
+      "alt": "Tree of Life Animation project page with breadcrumb, like and share buttons and a video preview"
+    },
+    {
+      "file": "mobile-1.jpg",
+      "kind": "mobile",
+      "page": "Homepage (mobile)",
+      "alt": "Animarise mobile homepage hero with full-width Let's Talk and View Portfolio buttons"
+    },
+    {
+      "file": "mobile-2.jpg",
+      "kind": "mobile",
+      "page": "Single Project (mobile)",
+      "alt": "Animarise mobile project page for Tree of Life Animation with video preview and project overview"
+    }
+  ],
+  "location": ""
+}

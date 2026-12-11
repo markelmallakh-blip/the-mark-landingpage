@@ -10,16 +10,36 @@ import { easeOutExpo } from "@/lib/motion";
 const sectionIds = ["about", "services", "work", "why-us"];
 
 export function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
+  /* What the bar is floating over — it has no background of its own. */
+  const [under, setUnder] = useState<"dark" | "blue" | "light" | "card">("dark");
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string | null>(null);
   const reduced = useReducedMotion();
+  const tone = open ? "dark" : under;
+  /* "card": a white box on a dark section — dark text, but no fade, so the
+     fade never paints a white strip over the dark margins around it. */
+  const light = tone === "dark" || tone === "blue";
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    /* Sample the page just below the bar's middle and colour the bar to suit. */
+    const read = () => {
+      const y = 36;
+      const x = window.innerWidth / 2;
+      const hit = document
+        .elementsFromPoint(x, y)
+        .find((el) => !el.closest("header"));
+      const zone = hit?.closest<HTMLElement>("[data-nav]")?.dataset.nav;
+      setUnder(
+        zone === "dark" || zone === "blue" || zone === "card" ? zone : "light"
+      );
+    };
+    read();
+    window.addEventListener("scroll", read, { passive: true });
+    window.addEventListener("resize", read);
+    return () => {
+      window.removeEventListener("scroll", read);
+      window.removeEventListener("resize", read);
+    };
   }, []);
 
   /* Highlight the section you're actually reading. */
@@ -63,90 +83,104 @@ export function Navbar() {
         Skip to content
       </a>
 
-      <header
-        className={`fixed inset-x-0 top-0 z-[100] transition-[background-color,box-shadow,backdrop-filter] duration-500 ${
-          scrolled || open
-            ? "bg-paper/80 shadow-[0_1px_0_0_var(--color-line)] backdrop-blur-xl"
-            : "bg-transparent"
-        }`}
-        style={{ height: "var(--nav-h)" }}
-      >
-        <div className="container-mark flex h-full items-center justify-between">
-          <a
-            href="#top"
-            className="flex shrink-0 items-center"
-            aria-label={`${site.name} — back to top`}
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={asset("/brand/the-mark-logo.svg")}
-              alt={site.name}
-              width={128}
-              height={64}
-              className="h-9 w-auto md:h-10"
-            />
-          </a>
+      {/* No background: the logo, links and button change colour with
+          whatever the bar is floating over (see data-nav on sections). */}
+      <header className="fixed inset-x-0 top-0 z-[100] pt-3 md:pt-4">
+        {/* Not a bar: a soft fade in the page's own colour, so text scrolling
+            underneath doesn't collide with the links. None over the film. */}
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-x-0 top-0 -z-10 h-28 bg-gradient-to-b to-transparent transition-opacity duration-300 ${
+            tone === "light"
+              ? "from-paper via-paper/85 opacity-100"
+              : tone === "blue"
+                ? "from-mark via-mark/85 opacity-100"
+                : "opacity-0"
+          }`}
+        />
+        <div className="container-mark">
+          <div className="flex h-14 items-center justify-between">
+            <a
+              href="#top"
+              className="flex shrink-0 items-center"
+              aria-label={`${site.name} — back to top`}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={asset("/brand/the-mark-logo.svg")}
+                alt={site.name}
+                width={128}
+                height={64}
+                className={`h-8 w-auto transition-[filter] duration-300 ${light ? "brightness-0 invert" : ""}`}
+              />
+            </a>
 
-          <nav
-            aria-label="Primary"
-            className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 md:flex"
-          >
-            {site.nav.map((item) => {
-              const id = item.href.slice(1);
-              const isActive = active === id;
-              return (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  className={`relative px-3.5 py-2 text-[0.9375rem] font-medium transition-colors hover:text-ink ${
-                    isActive ? "text-ink" : "text-ink-3"
-                  }`}
-                >
-                  {item.label}
-                  {isActive && (
-                    <motion.span
-                      layoutId="nav-active"
-                      className="absolute inset-x-3.5 -bottom-0.5 h-[2px] rounded-full bg-mark"
-                      transition={
-                        reduced
-                          ? { duration: 0 }
-                          : { type: "spring", stiffness: 420, damping: 36 }
-                      }
-                    />
-                  )}
-                </a>
-              );
-            })}
-          </nav>
+            <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
+              {site.nav.map((item) => {
+                const id = item.href.slice(1);
+                const isActive = active === id && !light;
+                return (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    className={`relative rounded-full px-4 py-2 text-[0.9375rem] font-medium transition-colors ${
+                      light
+                        ? "text-paper/75 hover:text-paper"
+                        : isActive
+                          ? "text-ink"
+                          : "text-ink-3 hover:text-ink"
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-active"
+                        className="absolute inset-x-4 -bottom-0.5 h-[2px] rounded-full bg-mark"
+                        transition={
+                          reduced
+                            ? { duration: 0 }
+                            : { type: "spring", stiffness: 420, damping: 36 }
+                        }
+                      />
+                    )}
+                    {item.label}
+                  </a>
+                );
+              })}
+            </nav>
 
-          <div className="hidden md:block">
-            <MarkButton href="#lets-talk" size="sm">
-              Let&rsquo;s talk
-              <ArrowUpRight className="size-3.5" />
-            </MarkButton>
+            <div className="hidden md:block">
+              <MarkButton
+                href="#lets-talk"
+                size="md"
+                variant={tone === "blue" ? "inverse" : "primary"}
+              >
+                Let&rsquo;s talk
+                <ArrowUpRight className="size-3.5" />
+              </MarkButton>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setOpen((v) => !v)}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              className="flex size-11 items-center justify-center rounded-full md:hidden"
+              aria-label={open ? "Close menu" : "Open menu"}
+            >
+              <span className="relative block h-3 w-5">
+                <motion.span
+                  className={`absolute left-0 block h-[2px] w-full rounded-full transition-colors ${light ? "bg-paper" : "bg-ink"}`}
+                  animate={{ top: open ? 5 : 0, rotate: open ? 45 : 0 }}
+                  transition={{ duration: 0.3, ease: easeOutExpo }}
+                />
+                <motion.span
+                  className={`absolute left-0 block h-[2px] w-full rounded-full transition-colors ${light ? "bg-paper" : "bg-ink"}`}
+                  animate={{ top: open ? 5 : 10, rotate: open ? -45 : 0 }}
+                  transition={{ duration: 0.3, ease: easeOutExpo }}
+                />
+              </span>
+            </button>
           </div>
-
-          <button
-            type="button"
-            onClick={() => setOpen((v) => !v)}
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            className="-mr-2 flex size-11 items-center justify-center rounded-full md:hidden"
-            aria-label={open ? "Close menu" : "Open menu"}
-          >
-            <span className="relative block h-3 w-5">
-              <motion.span
-                className="absolute left-0 block h-[2px] w-full rounded-full bg-ink"
-                animate={{ top: open ? 5 : 0, rotate: open ? 45 : 0 }}
-                transition={{ duration: 0.3, ease: easeOutExpo }}
-              />
-              <motion.span
-                className="absolute left-0 block h-[2px] w-full rounded-full bg-ink"
-                animate={{ top: open ? 5 : 10, rotate: open ? -45 : 0 }}
-                transition={{ duration: 0.3, ease: easeOutExpo }}
-              />
-            </span>
-          </button>
         </div>
       </header>
 
@@ -154,7 +188,7 @@ export function Navbar() {
         {open && (
           <motion.div
             id="mobile-menu"
-            className="fixed inset-0 z-[95] bg-paper md:hidden"
+            className="fixed inset-0 z-[95] bg-ink text-paper md:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -172,8 +206,8 @@ export function Navbar() {
                       key={item.href}
                       href={item.href}
                       onClick={() => setOpen(false)}
-                      className={`flex items-center justify-between border-b border-line py-4 font-display text-[2.5rem] font-extrabold leading-none tracking-[-0.035em] ${
-                        isCta ? "text-mark" : ""
+                      className={`flex items-center justify-between border-b border-paper/15 py-4 font-display text-[2.5rem] font-bold leading-none tracking-[-0.035em] ${
+                        isCta ? "text-mark-soft" : ""
                       }`}
                       initial={{ opacity: 0, y: 18 }}
                       animate={{ opacity: 1, y: 0 }}

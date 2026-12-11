@@ -31,14 +31,15 @@
   --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-signature: var(--font-mrs-saint), cursive;
 
   /* Motion */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-spring: cubic-bezier(0.22, 1.4, 0.36, 1);
 
-  /* Radii — the icon's 16% corner */
-  --radius-mark: 1.25rem;
-  --radius-mark-lg: 2rem;
+  /* Radii — restrained, formal corners */
+  --radius-mark: 0.5rem;
+  --radius-mark-lg: 0.75rem;
 }
 
 /* ============================================================
@@ -81,7 +82,7 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    font-weight: 800;
+    font-weight: 700;
     letter-spacing: -0.03em;
     line-height: 0.9;
     text-wrap: balance;
@@ -247,4 +248,31 @@ body[data-scroll-locked="true"] {
 
 @utility marquee {
   animation: marquee 38s linear infinite;
+}
+
+/* ============================================================
+   The travelling dot (components/TravelingDot.tsx)
+   Every full stop is a real circle and a stop on the dot's route.
+   While the dot is travelling, the stops step aside for it.
+   ============================================================ */
+
+.dot-mark {
+  display: inline-block;
+  width: 0.19em;
+  height: 0.19em;
+  margin-left: 0.05em;
+  border-radius: 9999px;
+}
+
+html[data-dot="on"] [data-dot-stop]:not([data-dot-stop="fill"]) {
+  visibility: hidden;
+}
+
+/* The point the dot is resting on lights up. */
+.dot-row .dot-title {
+  transition: color 0.4s var(--ease-out-expo);
+}
+
+.dot-row:has([data-dot-active]) .dot-title {
+  color: var(--color-mark);
 }
