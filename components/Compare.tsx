@@ -11,7 +11,6 @@ import { useRef, type ReactNode } from "react";
 import { easeOutExpo } from "@/lib/motion";
 import { MarkButton } from "./ui/Button";
 import { ArrowUpRight } from "./ui/Marks";
-import { Headline, Reveal } from "./ui/Reveal";
 
 /**
  * "Can't AI just do it?" — the question every owner is already asking.
@@ -289,9 +288,59 @@ function Row({ worry }: { worry: (typeof worries)[number] }) {
 
 /* ------------------------------------------------------------------ */
 
+/**
+ * The question, a word at a time: each one tumbles up out of a blur from its
+ * own side, overshoots a touch and settles, so the line is said rather than
+ * shown. Screen readers get the sentence as one string.
+ */
+function Question({ text, live, still }: { text: string; live: boolean; still: boolean }) {
+  const words = text.split(" ");
+  const away = (i: number) => ({
+    opacity: 0,
+    y: "65%",
+    rotate: i % 2 ? 10 : -10,
+    scale: 0.62,
+    filter: "blur(16px)",
+  });
+  const landed = { opacity: 1, y: "0%", rotate: 0, scale: 1, filter: "blur(0px)" };
+
+  return (
+    <h2
+      id="compare-title"
+      aria-label={text}
+      // Phones: set wider and larger so the question fills the screen.
+      className="display-condensed max-w-[8ch] text-[23.5vw] font-black! leading-[0.84] max-md:[font-variation-settings:'wdth'_80]! md:text-[clamp(4.5rem,17.5vw,19rem)]"
+    >
+      {words.map((word, i) => {
+        const delay = 0.08 + i * 0.13;
+        return (
+          <span key={i} aria-hidden="true">
+            <motion.span
+              initial={still ? false : away(i)}
+              animate={live || still ? landed : away(i)}
+              transition={{
+                default: { type: "spring", stiffness: 150, damping: 14, mass: 0.9, delay },
+                opacity: { duration: 0.3, delay },
+                filter: { duration: 0.55, ease: "easeOut", delay },
+              }}
+              className="inline-block origin-bottom whitespace-nowrap will-change-transform"
+            >
+              {word}
+            </motion.span>
+            {i < words.length - 1 && " "}
+          </span>
+        );
+      })}
+    </h2>
+  );
+}
+
 export function Compare() {
   const sheetRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
+  // The question is asked once the blue screen has mostly arrived.
+  const asked = useInView(stageRef, { once: true, amount: 0.55 });
 
   // 0 → the sheet is just coming into view, tilted; 1 → it has landed, square.
   const { scrollYProgress } = useScroll({ target: sheetRef, offset: ["start end", "start 0.22"] });
@@ -308,22 +357,20 @@ export function Compare() {
       aria-labelledby="compare-title"
     >
       {/* ---------- the question: holds while the sheet comes over it ---------- */}
-      <div className="sticky top-0 flex h-[100svh] flex-col overflow-hidden">
+      <div ref={stageRef} className="sticky top-0 flex h-[100svh] flex-col overflow-hidden">
         <motion.div
           style={reduced ? undefined : { scale: settle }}
           className="container-mark flex flex-1 flex-col items-center justify-center pt-[var(--nav-h)] text-center"
         >
-          <Headline
-            id="compare-title"
-            text="Can’t AI just do it?"
-            // Phones: set wider and larger so the question fills the screen.
-            className="display-condensed max-w-[8ch] text-[23.5vw] font-black! leading-[0.84] max-md:[font-variation-settings:'wdth'_80]! md:text-[clamp(4.5rem,17.5vw,19rem)]"
-          />
-          <Reveal delay={0.35}>
-            <p className="mx-auto mt-8 max-w-[36ch] text-base leading-[1.55] text-paper/85 md:mt-10 md:text-xl">
-              It can make screens in minutes. Here&rsquo;s what it leaves on your plate.
-            </p>
-          </Reveal>
+          <Question text="Can’t AI just do it?" live={asked} still={!!reduced} />
+          <motion.p
+            initial={reduced ? false : { opacity: 0, y: 18 }}
+            animate={asked || reduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+            transition={{ duration: 0.8, ease: easeOutExpo, delay: reduced ? 0 : 0.95 }}
+            className="mx-auto mt-8 max-w-[36ch] text-base leading-[1.55] text-paper/85 md:mt-10 md:text-xl"
+          >
+            It can make screens in minutes. Here&rsquo;s what it leaves on your plate.
+          </motion.p>
         </motion.div>
       </div>
 

@@ -95,6 +95,9 @@ function measure(
   return { pad, w, h, left, top };
 }
 
+/** Scroll the film plays over (4.4 screens less the pinned one) of the 5.4. */
+const HOLD = 440 / 340;
+
 export function Hero() {
   const reduced = useReducedMotion();
   const wrapRef = useRef<HTMLElement>(null);
@@ -210,7 +213,9 @@ export function Hero() {
     let shown = -1;
     const tick = () => {
       raf = requestAnimationFrame(tick);
-      const p = scrollYProgress.get();
+      // The last screen of the section is a hold: the film has finished and
+      // sits still while Work slides up over it.
+      const p = Math.min(1, scrollYProgress.get() * HOLD);
       draw(p);
       if (!video.duration || video.seeking) return;
       const target = range(p, 0.1, 0.76) * (video.duration - 0.04);
@@ -241,7 +246,7 @@ export function Hero() {
       data-nav="dark"
       id="top"
       ref={wrapRef}
-      className={`relative bg-ink ${reduced ? "" : "h-[440svh]"}`}
+      className={`relative bg-ink ${reduced ? "" : "h-[540svh]"}`}
       aria-labelledby="hero-title"
     >
       <div

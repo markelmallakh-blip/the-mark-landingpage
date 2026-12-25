@@ -1,6 +1,6 @@
 "use client";
 
-import { useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { projects } from "@/lib/projects";
 import { ProjectCard } from "./ProjectCard";
@@ -54,14 +54,40 @@ export function Projects() {
     lastTrigger.current?.focus({ preventScroll: true });
   }, []);
 
+  // Work arrives as a navy sheet sliding up over the hero's last frame, which
+  // holds still underneath: inset with round shoulders, then full width.
+  const sectionRef = useRef<HTMLElement>(null);
+  const reduced = useReducedMotion();
+  const { scrollYProgress: arriving } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "start 0.28"],
+  });
+  const sheetScale = useTransform(arriving, [0, 1], [0.88, 1]);
+  const shoulder = useTransform(arriving, [0, 0.85, 1], [36, 22, 0]);
+
   return (
     <section
+      ref={sectionRef}
       id="work"
       data-nav="dark"
-      className="relative scroll-mt-24 overflow-hidden bg-navy pt-24 pb-8 text-paper md:pt-32 md:pb-12"
+      className={`relative z-10 scroll-mt-24 text-paper ${reduced ? "" : "-mt-[100svh]"}`}
       aria-labelledby="work-title"
     >
-      <Slider onOpen={open} />
+      <motion.div
+        style={
+          reduced
+            ? undefined
+            : {
+                scale: sheetScale,
+                borderTopLeftRadius: shoulder,
+                borderTopRightRadius: shoulder,
+              }
+        }
+        className="origin-top overflow-hidden bg-navy pt-24 pb-8 md:pt-32 md:pb-12"
+      >
+        <Slider onOpen={open} />
+      </motion.div>
+      {/* Outside the sheet: a scaled parent would stop the drawer filling the screen. */}
       <ProjectModal slug={active} onClose={close} onNavigate={navigate} />
     </section>
   );
