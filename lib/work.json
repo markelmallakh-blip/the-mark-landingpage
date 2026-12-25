@@ -35,42 +35,56 @@
     "cover": {
       "src": "/work/oscar-pet-shop/cover.jpg",
       "alt": "Oscar Pet Shop homepage hero: 'Everything Your Pet Deserves' with pet photos and a Shop Now button",
-      "label": "Homepage"
+      "label": "Homepage",
+      "h": 1000,
+      "w": 1600
     },
     "full": {
       "src": "/work/oscar-pet-shop/home-full.jpg",
       "alt": "Full Oscar Pet Shop homepage with pet categories, best sellers, collections, brands and reviews",
-      "label": "Homepage"
+      "label": "Homepage",
+      "h": 8462,
+      "w": 1200
     },
     "pages": [
       {
         "src": "/work/oscar-pet-shop/page-2.jpg",
         "alt": "Wet food product listing with age and size filters and a sort menu",
-        "label": "Product list"
+        "label": "Product list",
+        "h": 1000,
+        "w": 1600
       },
       {
         "src": "/work/oscar-pet-shop/page-3.jpg",
         "alt": "Product page with gallery, product details, quantity and Add To Cart button",
-        "label": "Single product"
+        "label": "Single product",
+        "h": 1000,
+        "w": 1600
       }
     ],
     "fulls": [
       {
         "src": "/work/oscar-pet-shop/page-2-full.jpg",
         "alt": "Full product listing page with filters and a grid of products",
-        "label": "Product list"
+        "label": "Product list",
+        "h": 3762,
+        "w": 1200
       }
     ],
     "mobile": [
       {
         "src": "/work/oscar-pet-shop/mobile-1.jpg",
         "alt": "Oscar Pet Shop mobile homepage hero and Dogs category",
-        "label": "Mobile homepage"
+        "label": "Mobile homepage",
+        "h": 1688,
+        "w": 780
       },
       {
         "src": "/work/oscar-pet-shop/mobile-2.jpg",
         "alt": "Mobile New Arrivals listing with filter and sort controls",
-        "label": "Mobile product list"
+        "label": "Mobile product list",
+        "h": 1688,
+        "w": 780
       }
     ]
   },
@@ -110,42 +124,56 @@
     "cover": {
       "src": "/work/anoush-dahabiya/cover.jpg",
       "alt": "Anoush Dahabiya homepage hero with a Nile landscape and a trip search bar",
-      "label": "Homepage"
+      "label": "Homepage",
+      "h": 1000,
+      "w": 1600
     },
     "full": {
       "src": "/work/anoush-dahabiya/home-full.jpg",
       "alt": "Full Anoush Dahabiya homepage with trips, suites, why-book section, guest reviews and articles",
-      "label": "Homepage"
+      "label": "Homepage",
+      "h": 6925,
+      "w": 1200
     },
     "pages": [
       {
         "src": "/work/anoush-dahabiya/page-2.jpg",
         "alt": "Trips list page with a search bar and trip cards showing route, duration and price per person",
-        "label": "Trips list"
+        "label": "Trips list",
+        "h": 1000,
+        "w": 1600
       },
       {
         "src": "/work/anoush-dahabiya/page-3.jpg",
         "alt": "Double Room detail page with amenities, room photo and a booking card with total price",
-        "label": "Room detail"
+        "label": "Room detail",
+        "h": 1000,
+        "w": 1600
       }
     ],
     "fulls": [
       {
         "src": "/work/anoush-dahabiya/page-2-full.jpg",
         "alt": "Full trips list page with Nile trips, more Egypt trips and a custom trip request",
-        "label": "Trips list"
+        "label": "Trips list",
+        "h": 3447,
+        "w": 1200
       }
     ],
     "mobile": [
       {
         "src": "/work/anoush-dahabiya/mobile-1.jpg",
         "alt": "Mobile room picker with tabs for each suite, amenities, photo and Book Now button",
-        "label": "Mobile homepage – rooms"
+        "label": "Mobile homepage – rooms",
+        "h": 1688,
+        "w": 780
       },
       {
         "src": "/work/anoush-dahabiya/mobile-2.jpg",
         "alt": "Mobile booking bottom sheet with plan cards and date slots, one marked fully booked",
-        "label": "Mobile room booking sheet"
+        "label": "Mobile room booking sheet",
+        "h": 1688,
+        "w": 780
       }
     ]
   },
@@ -185,42 +213,56 @@
     "cover": {
       "src": "/work/the-training-hub/cover.jpg",
       "alt": "The Training Hub homepage hero on red, headline 'Empowering Skills for Tomorrow' beside classroom photos",
-      "label": "Homepage"
+      "label": "Homepage",
+      "h": 918,
+      "w": 1600
     },
     "full": {
       "src": "/work/the-training-hub/home-full.jpg",
       "alt": "Full Training Hub homepage: courses carousel, services, facilities, news, clients, accreditation, FAQs and tailored-course form",
-      "label": "Homepage"
+      "label": "Homepage",
+      "h": 8108,
+      "w": 1200
     },
     "pages": [
       {
         "src": "/work/the-training-hub/page-2.jpg",
         "alt": "Training programmes listing with category filter chips, sort menu and course cards showing price and dates",
-        "label": "Training Programs"
+        "label": "Training Programs",
+        "h": 918,
+        "w": 1600
       },
       {
         "src": "/work/the-training-hub/page-3.jpg",
         "alt": "Course detail page with available-date tabs, schedule summary, discounted price and Register Now button",
-        "label": "Single Training"
+        "label": "Single Training",
+        "h": 918,
+        "w": 1600
       }
     ],
     "fulls": [
       {
         "src": "/work/the-training-hub/page-2-full.jpg",
         "alt": "Full training programmes listing page with a grid of course cards, contact banner and footer",
-        "label": "Training Programs"
+        "label": "Training Programs",
+        "h": 2676,
+        "w": 1200
       }
     ],
     "mobile": [
       {
         "src": "/work/the-training-hub/mobile-1.jpg",
         "alt": "Mobile homepage hero with classroom photos, customer count and Explore Programs button",
-        "label": "Homepage (mobile)"
+        "label": "Homepage (mobile)",
+        "h": 1688,
+        "w": 780
       },
       {
         "src": "/work/the-training-hub/mobile-2.jpg",
         "alt": "Mobile course detail with breadcrumb, course photo, title and start and end dates",
-        "label": "Single Training (mobile)"
+        "label": "Single Training (mobile)",
+        "h": 1688,
+        "w": 780
       }
     ]
   },
@@ -259,42 +301,56 @@
     "cover": {
       "src": "/work/imkan-media/cover.jpg",
       "alt": "Imkan Media homepage hero in Arabic with a curved carousel of website mockups on a dark blue background",
-      "label": "Homepage"
+      "label": "Homepage",
+      "h": 1000,
+      "w": 1600
     },
     "full": {
       "src": "/work/imkan-media/home-full.jpg",
       "alt": "Full Imkan Media homepage, top 9000px, showing services, work samples and company sections",
-      "label": "Homepage"
+      "label": "Homepage",
+      "h": 8145,
+      "w": 1200
     },
     "pages": [
       {
         "src": "/work/imkan-media/page-2.jpg",
         "alt": "Corporate website design and development service page with work samples below the intro",
-        "label": "Single service – Web development"
+        "label": "Single service – Web development",
+        "h": 1000,
+        "w": 1600
       },
       {
         "src": "/work/imkan-media/page-3.jpg",
         "alt": "Portfolio page with filter chips for each service category",
-        "label": "Project list"
+        "label": "Project list",
+        "h": 1000,
+        "w": 1600
       }
     ],
     "fulls": [
       {
         "src": "/work/imkan-media/page-2-full.jpg",
         "alt": "Full web development service page",
-        "label": "Single service – Web development"
+        "label": "Single service – Web development",
+        "h": 7944,
+        "w": 1200
       }
     ],
     "mobile": [
       {
         "src": "/work/imkan-media/mobile-1.jpg",
         "alt": "Imkan Media mobile homepage hero with website carousel and Start your project button",
-        "label": "Mobile homepage"
+        "label": "Mobile homepage",
+        "h": 1688,
+        "w": 780
       },
       {
         "src": "/work/imkan-media/mobile-2.jpg",
         "alt": "Mobile About page hero, 'your partner in building an effective digital presence'",
-        "label": "Mobile about page"
+        "label": "Mobile about page",
+        "h": 1688,
+        "w": 780
       }
     ]
   },
@@ -332,23 +388,31 @@
     "cover": {
       "src": "/work/sunbeam/cover.jpg",
       "alt": "Sunbeam Spaces homepage hero, 'Spaces Composed in Quiet Light' over a wooden pergola",
-      "label": "Homepage"
+      "label": "Homepage",
+      "h": 1000,
+      "w": 1600
     },
     "full": {
       "src": "/work/sunbeam/home-full.jpg",
       "alt": "Full Sunbeam homepage: founder story, services, selected projects, partner logos, FAQs, blog and booking",
-      "label": "Homepage"
+      "label": "Homepage",
+      "h": 5653,
+      "w": 1200
     },
     "pages": [
       {
         "src": "/work/sunbeam/page-2.jpg",
         "alt": "Selected projects carousel with Sodic Villette, Baxters Restaurant and LA7 Zoya Clubhouse",
-        "label": "Selected projects"
+        "label": "Selected projects",
+        "h": 1000,
+        "w": 1600
       },
       {
         "src": "/work/sunbeam/page-3.jpg",
         "alt": "Consultation booking section with calendar and time slots",
-        "label": "Consultation booking"
+        "label": "Consultation booking",
+        "h": 1000,
+        "w": 1600
       }
     ],
     "fulls": [],
@@ -356,12 +420,16 @@
       {
         "src": "/work/sunbeam/mobile-1.jpg",
         "alt": "Sunbeam mobile homepage hero",
-        "label": "Homepage (mobile)"
+        "label": "Homepage (mobile)",
+        "h": 1688,
+        "w": 780
       },
       {
         "src": "/work/sunbeam/mobile-2.jpg",
         "alt": "Sunbeam mobile consultation booking with calendar",
-        "label": "Booking (mobile)"
+        "label": "Booking (mobile)",
+        "h": 1688,
+        "w": 780
       }
     ]
   },
@@ -399,42 +467,56 @@
     "cover": {
       "src": "/work/zainac/cover.jpg",
       "alt": "Zainac Solar Arabic homepage hero over an aerial solar farm with the headline 'A more sustainable future'",
-      "label": "Homepage"
+      "label": "Homepage",
+      "h": 1000,
+      "w": 1600
     },
     "full": {
       "src": "/work/zainac/home-full.jpg",
       "alt": "Full Zainac Solar homepage: stats, solutions, services, about, certifications, reviews, projects, FAQs, news and contact",
-      "label": "Homepage"
+      "label": "Homepage",
+      "h": 7858,
+      "w": 1200
     },
     "pages": [
       {
         "src": "/work/zainac/page-2.jpg",
         "alt": "Zainac Solar solution page for solar power plant systems with breadcrumb and green ticker band",
-        "label": "Single Solution"
+        "label": "Single Solution",
+        "h": 1000,
+        "w": 1600
       },
       {
         "src": "/work/zainac/page-3.jpg",
         "alt": "Zainac Solar projects page with installer hero and project photo cards",
-        "label": "Projects"
+        "label": "Projects",
+        "h": 1000,
+        "w": 1600
       }
     ],
     "fulls": [
       {
         "src": "/work/zainac/page-2-full.jpg",
         "alt": "Full Zainac Solar solution detail page",
-        "label": "Single Solution"
+        "label": "Single Solution",
+        "h": 4416,
+        "w": 1200
       }
     ],
     "mobile": [
       {
         "src": "/work/zainac/mobile-1.jpg",
         "alt": "Zainac Solar mobile homepage hero in Arabic over a solar farm photo",
-        "label": "Homepage (mobile)"
+        "label": "Homepage (mobile)",
+        "h": 1688,
+        "w": 780
       },
       {
         "src": "/work/zainac/mobile-2.jpg",
         "alt": "Zainac Solar mobile About page with petal-shaped photo grid and company intro in Arabic",
-        "label": "About (mobile)"
+        "label": "About (mobile)",
+        "h": 1688,
+        "w": 780
       }
     ]
   },
@@ -473,23 +555,31 @@
     "cover": {
       "src": "/work/bosayla/cover.jpg",
       "alt": "Bosyla homepage hero: 'A New Era Of Hair Care' with a doctor in consultation",
-      "label": "Homepage"
+      "label": "Homepage",
+      "h": 1000,
+      "w": 1600
     },
     "full": {
       "src": "/work/bosayla/home-full.jpg",
       "alt": "Full Bosyla homepage with treatment steps, clinic story, services, success stories, reviews, FAQs and media",
-      "label": "Homepage"
+      "label": "Homepage",
+      "h": 7459,
+      "w": 1200
     },
     "pages": [
       {
         "src": "/work/bosayla/page-2.jpg",
         "alt": "Free consultation form with contact fields and hair photo upload from four angles",
-        "label": "Consultation form"
+        "label": "Consultation form",
+        "h": 1000,
+        "w": 1600
       },
       {
         "src": "/work/bosayla/page-3.jpg",
         "alt": "Dark section explaining the three steps: free consultation, tailored plan, choose your plan",
-        "label": "Homepage – treatment path section"
+        "label": "Homepage – treatment path section",
+        "h": 1000,
+        "w": 1600
       }
     ],
     "fulls": [],
@@ -528,30 +618,40 @@
     "cover": {
       "src": "/work/zilal/cover.jpg",
       "alt": "Zilal homepage hero with a refrigeration unit and the headline Precision Cooling Solutions For Every Scale",
-      "label": "Homepage"
+      "label": "Homepage",
+      "h": 1000,
+      "w": 1600
     },
     "full": {
       "src": "/work/zilal/home-full.jpg",
       "alt": "Zilal homepage with company stats, partner logos, products, solutions and projects",
-      "label": "Homepage"
+      "label": "Homepage",
+      "h": 7264,
+      "w": 1200
     },
     "pages": [
       {
         "src": "/work/zilal/page-2.jpg",
         "alt": "Product page for semi-hermetic reciprocating compressors with feature tags and a quote button",
-        "label": "Product detail"
+        "label": "Product detail",
+        "h": 1000,
+        "w": 1600
       },
       {
         "src": "/work/zilal/page-3.jpg",
         "alt": "Project page for a supermarket refrigeration job with client logo over a cold storage photo",
-        "label": "Project detail"
+        "label": "Project detail",
+        "h": 1000,
+        "w": 1600
       }
     ],
     "fulls": [
       {
         "src": "/work/zilal/page-2-full.jpg",
         "alt": "Full product page with overview, key features, specs table, partner brands, downloads and quote form",
-        "label": "Product detail"
+        "label": "Product detail",
+        "h": 4393,
+        "w": 1200
       }
     ],
     "mobile": []
@@ -589,30 +689,40 @@
     "cover": {
       "src": "/work/asadtech/cover.jpg",
       "alt": "Asadtech homepage hero with a refrigerated truck in front of the Riyadh skyline",
-      "label": "Homepage"
+      "label": "Homepage",
+      "h": 1000,
+      "w": 1600
     },
     "full": {
       "src": "/work/asadtech/home-full.jpg",
       "alt": "Asadtech homepage with about section, stats, solutions, client logos, projects and certificates",
-      "label": "Homepage"
+      "label": "Homepage",
+      "h": 8357,
+      "w": 1200
     },
     "pages": [
       {
         "src": "/work/asadtech/page-2.jpg",
         "alt": "Cooling units page hero with a refrigerated truck and a request interest button",
-        "label": "Cooling units service page"
+        "label": "Cooling units service page",
+        "h": 1000,
+        "w": 1600
       },
       {
         "src": "/work/asadtech/page-3.jpg",
         "alt": "Projects page with installers fitting a cooling unit and a filterable list of client projects",
-        "label": "Projects"
+        "label": "Projects",
+        "h": 1000,
+        "w": 1600
       }
     ],
     "fulls": [
       {
         "src": "/work/asadtech/page-2-full.jpg",
         "alt": "Full cooling units page with features, applications, model list, warranty, gallery and enquiry form",
-        "label": "Cooling units service page"
+        "label": "Cooling units service page",
+        "h": 7557,
+        "w": 1200
       }
     ],
     "mobile": []
@@ -650,30 +760,40 @@
     "cover": {
       "src": "/work/fouad-nassar/cover.jpg",
       "alt": "Fouad Nassar homepage hero with a Varta battery and a tire on black, headline 'Your Reliable Partner for Car Batteries and Tires'",
-      "label": "Homepage"
+      "label": "Homepage",
+      "h": 1000,
+      "w": 1600
     },
     "full": {
       "src": "/work/fouad-nassar/home-full.jpg",
       "alt": "Full Fouad Nassar homepage: stats, road service video, battery range, tires, brands, reviews and instalment offer",
-      "label": "Homepage"
+      "label": "Homepage",
+      "h": 6438,
+      "w": 1200
     },
     "pages": [
       {
         "src": "/work/fouad-nassar/page-2.jpg",
         "alt": "Tires page hero with close-up tread photo and 'Discover Quality Tires for Every Drive'",
-        "label": "Tires"
+        "label": "Tires",
+        "h": 1000,
+        "w": 1600
       },
       {
         "src": "/work/fouad-nassar/page-3.jpg",
         "alt": "Fouad Nassar Pro emergency road service page with a mechanic holding a tire and a Call Us Now button",
-        "label": "Fouad Nassar Pro"
+        "label": "Fouad Nassar Pro",
+        "h": 1000,
+        "w": 1600
       }
     ],
     "fulls": [
       {
         "src": "/work/fouad-nassar/page-2-full.jpg",
         "alt": "Full Tires page with Pirelli section, tire size finder, features diagram, instalment offer, rims and brands",
-        "label": "Tires"
+        "label": "Tires",
+        "h": 6285,
+        "w": 1200
       }
     ],
     "mobile": []
@@ -713,42 +833,56 @@
     "cover": {
       "src": "/work/animarise/cover.jpg",
       "alt": "Animarise homepage hero 'Bring Your Ideas To Life With Animation' with photos masked in the asterisk logo shape",
-      "label": "Homepage"
+      "label": "Homepage",
+      "h": 1000,
+      "w": 1600
     },
     "full": {
       "src": "/work/animarise/home-full.jpg",
       "alt": "Full Animarise homepage: about, showreel, services, case studies, reviews, numbers, blog and newsletter",
-      "label": "Homepage"
+      "label": "Homepage",
+      "h": 7087,
+      "w": 1200
     },
     "pages": [
       {
         "src": "/work/animarise/page-2.jpg",
         "alt": "Animarise portfolio page 'Work That Speaks' with search and service filter tabs",
-        "label": "Portfolio"
+        "label": "Portfolio",
+        "h": 1000,
+        "w": 1600
       },
       {
         "src": "/work/animarise/page-3.jpg",
         "alt": "Tree of Life Animation project page with breadcrumb, like and share buttons and a video preview",
-        "label": "Single Project"
+        "label": "Single Project",
+        "h": 1000,
+        "w": 1600
       }
     ],
     "fulls": [
       {
         "src": "/work/animarise/page-2-full.jpg",
         "alt": "Full Animarise portfolio page with project grid",
-        "label": "Portfolio"
+        "label": "Portfolio",
+        "h": 3270,
+        "w": 1200
       }
     ],
     "mobile": [
       {
         "src": "/work/animarise/mobile-1.jpg",
         "alt": "Animarise mobile homepage hero with full-width Let's Talk and View Portfolio buttons",
-        "label": "Homepage (mobile)"
+        "label": "Homepage (mobile)",
+        "h": 1688,
+        "w": 780
       },
       {
         "src": "/work/animarise/mobile-2.jpg",
         "alt": "Animarise mobile project page for Tree of Life Animation with video preview and project overview",
-        "label": "Single Project (mobile)"
+        "label": "Single Project (mobile)",
+        "h": 1688,
+        "w": 780
       }
     ]
   }

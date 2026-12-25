@@ -1,19 +1,24 @@
 "use client";
 
+import { useReducedMotion } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { projects } from "@/lib/projects";
 import { ProjectCard } from "./ProjectCard";
 import { ProjectModal } from "./ProjectModal";
-import { Dot, SectionHeader } from "./ui/SectionHeader";
+import { Reveal } from "./ui/Reveal";
+import { SectionHeader } from "./ui/SectionHeader";
 
 const HASH = "#work/";
-/** One wide tile + three rows of two before "see all". */
-const FIRST = 7;
+
+/** The angle between one card and the next around the curved wall. */
+const STEP_RAD = (34 * Math.PI) / 180;
+/** Cards further round than this are facing away, so they're left out. */
+const MAX_RAD = (84 * Math.PI) / 180;
+/** The space between two cards, as a share of a card's width. */
+const GAP = 0.07;
 
 export function Projects() {
   const [active, setActive] = useState<string | null>(null);
-  const [all, setAll] = useState(false);
-  const shown = all ? projects : projects.slice(0, FIRST);
   const lastTrigger = useRef<HTMLElement | null>(null);
 
   /* Deep links: /#work/project-01 opens straight into the case study. */
@@ -52,45 +57,265 @@ export function Projects() {
   return (
     <section
       id="work"
-      className="scroll-mt-24 py-24 md:py-32"
+      data-nav="dark"
+      className="relative scroll-mt-24 overflow-hidden bg-navy pt-24 pb-8 text-paper md:pt-32 md:pb-12"
       aria-labelledby="work-title"
     >
-      <div className="container-mark">
-        <SectionHeader
-          index="04"
-          label="Selected work"
-          id="work-title"
-          title={
-            <>
-              Some marks we&rsquo;ve already left
-              <Dot />
-            </>
-          }
-          intro="Websites, shops and booking platforms we’ve designed for clients in Egypt, Saudi Arabia and the UAE."
-        />
-
-        <div className="mt-16 grid grid-cols-1 gap-x-5 gap-y-14 md:mt-20 md:grid-cols-2 lg:gap-y-16">
-          {shown.map((project, i) => (
-            <div key={project.slug} className={i === 0 ? "md:col-span-2" : ""}>
-              <ProjectCard project={project} onOpen={open} wide={i === 0} />
-            </div>
-          ))}
-        </div>
-
-        {!all && projects.length > FIRST && (
-          <div className="mt-14 flex justify-center">
-            <button
-              type="button"
-              onClick={() => setAll(true)}
-              className="rounded-full border border-line-strong px-6 py-3.5 text-[0.9375rem] font-medium transition-colors hover:border-ink hover:bg-ink hover:text-paper"
-            >
-              See all {projects.length} projects
-            </button>
-          </div>
-        )}
-      </div>
-
+      <Slider onOpen={open} />
       <ProjectModal slug={active} onClose={close} onNavigate={navigate} />
     </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+
+function Slider({ onOpen }: { onOpen: (slug: string, el: HTMLElement) => void }) {
+  const trackRef = useRef<HTMLUListElement>(null);
+  const reduce = useReducedMotion();
+  const n = projects.length;
+  /* Everything that moves lives here, outside React, so a drag never re-renders. */
+  const s = useRef({
+    pos: 0, // which card is in the middle; fractional while moving, unbounded so it loops
+    target: 0,
+    raf: 0,
+    last: 0,
+    step: 1,
+    down: false,
+    moved: false,
+    x: 0,
+    startPos: 0,
+    lastX: 0,
+    lastT: 0,
+    v: 0,
+    wheel: 0,
+  });
+
+  /** A card's place relative to the middle, taking the short way round the loop. */
+  const around = useCallback(
+    (i: number, from: number) => {
+      let d = (((i - from) % n) + n) % n;
+      if (d > n / 2) d -= n;
+      return d;
+    },
+    [n]
+  );
+
+  /* Stand every card on the inside of a cylinder: its place in the loop
+     becomes an angle, so neighbours turn in towards the middle one and come
+     forward, edge to edge, like prints on a curved wall. The track's own
+     perspective gives them all one vanishing point. */
+  const paint = useCallback(() => {
+    const track = trackRef.current;
+    const items = track?.children as HTMLCollectionOf<HTMLElement> | undefined;
+    const width = items?.[0]?.offsetWidth;
+    if (!items || !width) return;
+    const st = s.current;
+    st.step = width * (1 + GAP);
+    const radius = st.step / STEP_RAD;
+
+    for (let i = 0; i < items.length; i++) {
+      const el = items[i];
+      const d = around(i, st.pos);
+      const angle = d * STEP_RAD;
+      // Past the side of the cylinder a card would face away: leave it out.
+      if (Math.abs(angle) > MAX_RAD) {
+        el.style.visibility = "hidden";
+        continue;
+      }
+      el.style.visibility = "visible";
+      el.style.zIndex = String(100 - Math.round(Math.abs(d) * 10));
+      el.style.transform = `translate3d(${(radius * Math.sin(angle)).toFixed(1)}px,0,${(
+        radius *
+        (1 - Math.cos(angle))
+      ).toFixed(1)}px) rotateY(${(-angle).toFixed(4)}rad)`;
+    }
+  }, [around]);
+
+  const tick = useCallback(
+    (t: number) => {
+      const st = s.current;
+      st.raf = 0;
+      if (st.down) return;
+      const dt = Math.min(0.05, Math.max(0.001, (t - st.last) / 1000));
+      st.last = t;
+      const diff = st.target - st.pos;
+      if (Math.abs(diff) < 0.001) {
+        st.pos = st.target;
+        paint();
+        return;
+      }
+      st.pos += diff * (1 - Math.exp(-dt * 8));
+      paint();
+      st.raf = requestAnimationFrame(tick);
+    },
+    [paint]
+  );
+
+  const goTo = useCallback(
+    (target: number) => {
+      const st = s.current;
+      st.target = target;
+      if (reduce) {
+        st.pos = target;
+        paint();
+      } else if (!st.raf) {
+        st.last = performance.now();
+        st.raf = requestAnimationFrame(tick);
+      }
+    },
+    [paint, reduce, tick]
+  );
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const st = s.current;
+    paint();
+
+    /* A sideways swipe on a trackpad turns the wall; up and down still scrolls the page. */
+    const onWheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      st.pos += e.deltaX / st.step;
+      st.target = st.pos;
+      paint();
+      window.clearTimeout(st.wheel);
+      st.wheel = window.setTimeout(() => goTo(Math.round(st.pos)), 140);
+    };
+
+    track.addEventListener("wheel", onWheel, { passive: false });
+    window.addEventListener("resize", paint);
+    return () => {
+      cancelAnimationFrame(st.raf);
+      st.raf = 0;
+      window.clearTimeout(st.wheel);
+      track.removeEventListener("wheel", onWheel);
+      window.removeEventListener("resize", paint);
+    };
+  }, [goTo, paint]);
+
+  /* Drag with a mouse or a finger. */
+  const onPointerDown = (e: React.PointerEvent) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    const st = s.current;
+    cancelAnimationFrame(st.raf);
+    st.raf = 0;
+    Object.assign(st, {
+      down: true,
+      moved: false,
+      x: e.clientX,
+      startPos: st.pos,
+      lastX: e.clientX,
+      lastT: e.timeStamp,
+      v: 0,
+    });
+  };
+  const onPointerMove = (e: React.PointerEvent) => {
+    const st = s.current;
+    if (!st.down) return;
+    const dx = e.clientX - st.x;
+    if (!st.moved && Math.abs(dx) > 6) {
+      st.moved = true;
+      e.currentTarget.setPointerCapture(e.pointerId);
+      (e.currentTarget as HTMLElement).style.cursor = "grabbing";
+    }
+    if (!st.moved) return;
+    const dt = e.timeStamp - st.lastT;
+    if (dt > 0) st.v = 0.7 * ((e.clientX - st.lastX) / dt) + 0.3 * st.v;
+    st.lastX = e.clientX;
+    st.lastT = e.timeStamp;
+    st.pos = st.startPos - dx / st.step;
+    paint();
+  };
+  const endDrag = (e: React.PointerEvent) => {
+    const st = s.current;
+    if (!st.down) return;
+    st.down = false;
+    (e.currentTarget as HTMLElement).style.cursor = "";
+    if (!st.moved) return;
+    // Carry the throw on a little, then settle on the nearest card.
+    const thrown = Math.max(-1.5, Math.min(1.5, (-st.v * 220) / st.step));
+    goTo(Math.round(st.pos + thrown));
+    // The click that follows a drag is swallowed below; then forget the drag.
+    window.setTimeout(() => (st.moved = false), 0);
+  };
+
+  const indexOf = (target: EventTarget) => {
+    const li = (target as HTMLElement).closest?.("[data-slide]");
+    return li && trackRef.current ? Array.prototype.indexOf.call(trackRef.current.children, li) : -1;
+  };
+
+  return (
+    <>
+      <div className="container-mark">
+        <SectionHeader
+          label="Selected work"
+          id="work-title"
+          tone="paper"
+          title="Marks we’ve left"
+          intro="Websites, shops and booking platforms designed for clients in Egypt, Saudi Arabia and the UAE."
+        />
+      </div>
+
+      <Reveal delay={0.15}>
+        <ul
+          ref={trackRef}
+          aria-roledescription="carousel"
+          aria-label="Projects. Drag, or use the left and right arrow keys, to move between them."
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={endDrag}
+          onPointerCancel={endDrag}
+          onPointerLeave={endDrag}
+          onClickCapture={(e) => {
+            const st = s.current;
+            const stop = () => {
+              e.preventDefault();
+              e.stopPropagation();
+            };
+            // A drag that ends on a card shouldn't open it.
+            if (st.moved) return stop();
+            // A card at the side comes to the middle first; the middle one opens.
+            const i = indexOf(e.target);
+            if (i < 0) return;
+            const middle = Math.round(st.target);
+            const d = around(i, middle);
+            if (d !== 0) {
+              stop();
+              goTo(middle + d);
+            }
+          }}
+          onFocusCapture={(e) => {
+            // Tabbing to a card at the side brings it round (a click is handled above).
+            const st = s.current;
+            if (st.down) return;
+            const i = indexOf(e.target);
+            if (i < 0) return;
+            const middle = Math.round(st.target);
+            const d = around(i, middle);
+            if (d !== 0) goTo(middle + d);
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowRight") goTo(Math.round(s.current.target) + 1);
+            if (e.key === "ArrowLeft") goTo(Math.round(s.current.target) - 1);
+          }}
+          className="relative mt-6 grid touch-pan-y select-none justify-center py-14 [perspective:1680px] [--card:72vw] sm:[--card:52vw] md:mt-8 md:cursor-grab md:py-20 lg:[perspective:1920px] lg:[--card:min(30vw,34rem)] [&_img]:pointer-events-none"
+        >
+          {projects.map((p, i) => (
+            <li
+              key={p.slug}
+              data-slide=""
+              aria-roledescription="slide"
+              aria-label={`${i + 1} of ${n}`}
+              // Until the script lays the wall out, only the first card shows.
+              style={{ visibility: i === 0 ? "visible" : "hidden" }}
+              className="col-start-1 row-start-1 w-[var(--card)] will-change-transform"
+            >
+              <ProjectCard project={p} onOpen={onOpen} priority={i < 2 || i === n - 1} />
+            </li>
+          ))}
+        </ul>
+      </Reveal>
+    </>
   );
 }

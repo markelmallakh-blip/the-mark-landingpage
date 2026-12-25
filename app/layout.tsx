@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import {
-  Bricolage_Grotesque,
+  Archivo,
   Inter_Tight,
   JetBrains_Mono,
   Mrs_Saint_Delafield,
@@ -8,10 +8,11 @@ import {
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const bricolage = Bricolage_Grotesque({
+/** Display face. The width axis gives the condensed, bold uppercase headlines. */
+const archivo = Archivo({
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
-  variable: "--font-bricolage",
+  axes: ["wdth"],
+  variable: "--font-archivo",
   display: "swap",
   preload: true,
 });
@@ -102,9 +103,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${bricolage.variable} ${interTight.variable} ${jetbrains.variable} ${signature.variable}`}
+      className={`${archivo.variable} ${interTight.variable} ${jetbrains.variable} ${signature.variable}`}
     >
       <body>
+        {/* Without JavaScript nothing waits for an entrance animation. */}
+        <noscript>
+          <style>{`[data-reveal],[data-reveal] .hl-word>span,[data-reveal] .eyebrow-dot{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
         {children}
         <script
           type="application/ld+json"

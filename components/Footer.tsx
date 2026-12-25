@@ -3,7 +3,7 @@
 import { asset, site } from "@/lib/site";
 import { MarkButton } from "./ui/Button";
 import { ArrowUpRight } from "./ui/Marks";
-import { Reveal } from "./ui/Reveal";
+import { Headline, Reveal } from "./ui/Reveal";
 
 const nav = [
   { label: "Work", href: "#work" },
@@ -18,11 +18,7 @@ export function Footer() {
       <div className="container-mark">
         <div className="grid gap-y-12 lg:grid-cols-12 lg:gap-x-6">
           <div className="lg:col-span-6">
-            <Reveal>
-              <p className="max-w-[16ch] font-display text-[clamp(2.25rem,4.4vw,4rem)] font-extrabold leading-[0.9] tracking-[-0.04em]">
-                We design digital experiences worth remembering.
-              </p>
-            </Reveal>
+            <Headline as="p" text="Design worth remembering." className="heading-section max-w-[10ch]" />
             <Reveal delay={0.08}>
               <MarkButton
                 href="#lets-talk"

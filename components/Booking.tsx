@@ -7,11 +7,11 @@ import { asset, site } from "@/lib/site";
 import { MarkButton } from "./ui/Button";
 import { ArrowUpRight } from "./ui/Marks";
 import { Reveal } from "./ui/Reveal";
-import { Dot, SectionHeader } from "./ui/SectionHeader";
+import { SectionHeader } from "./ui/SectionHeader";
 
 function Skeleton() {
   return (
-    <div className="flex h-full min-h-[26rem] w-full flex-col gap-4 p-6">
+    <div className="flex h-[26rem] w-full flex-col gap-4 rounded-mark border border-line p-6">
       <span className="text-[0.875rem] text-ink-3">Loading calendar…</span>
       <div className="h-8 w-2/5 animate-pulse rounded-full bg-[rgba(11,13,31,0.06)]" />
       <div className="grid flex-1 grid-cols-7 gap-2">
@@ -65,23 +65,24 @@ export function Booking() {
       aria-labelledby="booking-title"
     >
       <div className="container-mark">
-        <SectionHeader
-          index="06"
-          label="Let’s talk"
-          id="booking-title"
-          title={
-            <>
-              Your idea could be our next favourite project
-              <Dot />
-            </>
-          }
-        />
+        <div className="lg:flex lg:items-end lg:justify-between lg:gap-10">
+          <div className="min-w-0 flex-1">
+            <SectionHeader label="Let’s talk" id="booking-title" title="Let’s hear your idea" />
+          </div>
+          {/* The button sits on the right, level with the headline. */}
+          <Reveal delay={0.2} className="hidden shrink-0 lg:block">
+            <MarkButton href={site.calFallbackUrl} size="lg" external>
+              Schedule a call
+              <ArrowUpRight className="size-4" />
+            </MarkButton>
+          </Reveal>
+        </div>
 
-        <div className="mt-14 grid gap-y-10 md:mt-16 lg:grid-cols-12 lg:gap-x-10">
+        <div className="mt-14 grid gap-y-10 md:mt-16 lg:grid-cols-12 lg:items-start lg:gap-x-10">
           {/* ---------- invitation ---------- */}
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-4">
             <Reveal delay={0.08}>
-              <p className="max-w-[30ch] font-display text-[clamp(1.5rem,2.2vw,2rem)] font-bold leading-[1.15] tracking-[-0.02em]">
+              <p className="max-w-[30ch] text-xl leading-[1.45] text-ink-2 md:text-[1.375rem]">
                 Tell us about your idea. Pick a time that works for you.
               </p>
             </Reveal>
@@ -93,7 +94,7 @@ export function Booking() {
                     key={n}
                     className="flex items-center gap-3 text-[0.9375rem] text-ink-2"
                   >
-                    <span className="size-2 rounded-[2px] bg-mark" />
+                    <span className="size-1.5 rounded-full bg-mark" />
                     {n}
                   </li>
                 ))}
@@ -101,7 +102,7 @@ export function Booking() {
             </Reveal>
 
             <Reveal delay={0.2}>
-              <div className="mt-10 flex items-center gap-4 rounded-mark bg-paper-2 p-4">
+              <div className="mt-10 flex items-center gap-4 border-y border-line-strong py-5">
                 <Image
                   src={asset("/brand/avatar.png")}
                   alt="Mark Amir, founder of The Mark"
@@ -121,39 +122,20 @@ export function Booking() {
               </div>
             </Reveal>
 
-            <Reveal delay={0.24}>
-              <div className="mt-8 lg:hidden">
-                <MarkButton href={site.calFallbackUrl} size="lg" external>
-                  Schedule a call
-                  <ArrowUpRight className="size-4" />
-                </MarkButton>
-              </div>
+            <Reveal delay={0.24} className="mt-8 lg:hidden">
+              <MarkButton href={site.calFallbackUrl} size="lg" external>
+                Schedule a call
+                <ArrowUpRight className="size-4" />
+              </MarkButton>
             </Reveal>
           </div>
 
           {/* ---------- scheduler ---------- */}
-          <Reveal delay={0.1} className="lg:col-span-7">
-            <div
-              ref={ref}
-              className="cal-embed-shell overflow-hidden rounded-mark border border-line bg-paper"
-            >
-              <div className="flex items-center justify-between gap-4 border-b border-line px-5 py-3.5">
-                <span className="text-[0.875rem] font-medium text-ink">Book a 30-min intro</span>
-                <a
-                  href={site.calFallbackUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 text-[0.875rem] text-ink-3 transition-colors hover:text-mark"
-                >
-                  Open in Cal.com
-                  <ArrowUpRight className="size-3" />
-                </a>
-              </div>
-
-              {/* Tall enough for Cal's month view; it scrolls internally past that. */}
-              <div className="h-[38rem] md:h-[48rem] lg:h-[53rem]">
-                {inView ? <CalInline /> : <Skeleton />}
-              </div>
+          <Reveal delay={0.1} className="lg:col-span-8">
+            {/* No box of our own: the calendar draws its one frame and sets its
+                own height, so there's no empty space around it. */}
+            <div ref={ref} className="cal-embed-shell min-h-[26rem]">
+              {inView ? <CalInline /> : <Skeleton />}
             </div>
 
             <noscript>

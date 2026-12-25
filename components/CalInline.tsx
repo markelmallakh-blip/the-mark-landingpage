@@ -16,7 +16,10 @@ export default function CalInline() {
       if (cancelled) return;
       cal("ui", {
         theme: "light",
-        hideEventTypeDetails: false,
+        // On a wide screen Cal shows its own panel: who the call is with, how
+        // long, where, and the time zone. On a phone our own card above the
+        // calendar says it, so Cal only needs the dates and times.
+        hideEventTypeDetails: !window.matchMedia("(min-width: 1024px)").matches,
         layout: "month_view",
         cssVarsPerTheme: {
           light: {
@@ -41,7 +44,8 @@ export default function CalInline() {
     <Cal
       namespace="themark"
       calLink={site.calLink}
-      style={{ width: "100%", height: "100%", overflow: "scroll" }}
+      // No height: Cal sizes the frame to the calendar itself.
+      style={{ width: "100%" }}
       config={{ layout: "month_view", theme: "light" }}
     />
   );

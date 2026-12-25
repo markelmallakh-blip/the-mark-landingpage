@@ -13,6 +13,8 @@ export function Navbar() {
   /* What the bar is floating over — it has no background of its own. */
   const [under, setUnder] = useState<"dark" | "blue" | "light" | "card">("dark");
   const [open, setOpen] = useState(false);
+  /* The frosted bar only shows once the page has moved under it. */
+  const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState<string | null>(null);
   const reduced = useReducedMotion();
   const tone = open ? "dark" : under;
@@ -23,11 +25,14 @@ export function Navbar() {
   useEffect(() => {
     /* Sample the page just below the bar's middle and colour the bar to suit. */
     const read = () => {
+      setScrolled(window.scrollY > 12);
       const y = 36;
       const x = window.innerWidth / 2;
       const hit = document
         .elementsFromPoint(x, y)
-        .find((el) => !el.closest("header"));
+        // Only the page itself counts: overlays that browser extensions and
+        // embeds drop on top of everything would otherwise read as "light".
+        .find((el) => !el.closest("header") && el.closest("main, footer, [data-nav]"));
       const zone = hit?.closest<HTMLElement>("[data-nav]")?.dataset.nav;
       setUnder(
         zone === "dark" || zone === "blue" || zone === "card" ? zone : "light"
@@ -83,19 +88,20 @@ export function Navbar() {
         Skip to content
       </a>
 
-      {/* No background: the logo, links and button change colour with
-          whatever the bar is floating over (see data-nav on sections). */}
-      <header className="fixed inset-x-0 top-0 z-[100] pt-3 md:pt-4">
-        {/* Not a bar: a soft fade in the page's own colour, so text scrolling
-            underneath doesn't collide with the links. None over the film. */}
+      {/* The logo, links and button change colour with whatever the bar is
+          floating over (see data-nav on sections); the frosted glass behind
+          them takes a tint of the same surface. */}
+      <header className="fixed inset-x-0 top-0 z-[100] py-2 md:py-3">
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute inset-x-0 top-0 -z-10 h-28 bg-gradient-to-b to-transparent transition-opacity duration-300 ${
-            tone === "light"
-              ? "from-paper via-paper/85 opacity-100"
-              : tone === "blue"
-                ? "from-mark via-mark/85 opacity-100"
-                : "opacity-0"
+          className={`pointer-events-none absolute inset-0 -z-10 border-b backdrop-blur-xl backdrop-saturate-150 transition-[background-color,border-color,opacity] duration-300 ${
+            scrolled && !open ? "opacity-100" : "opacity-0"
+          } ${
+            tone === "blue"
+              ? "border-paper/15 bg-mark/55"
+              : tone === "dark"
+                ? "border-paper/10 bg-ink/45"
+                : "border-ink/10 bg-paper/70"
           }`}
         />
         <div className="container-mark">
@@ -111,7 +117,7 @@ export function Navbar() {
                 alt={site.name}
                 width={128}
                 height={64}
-                className={`h-8 w-auto transition-[filter] duration-300 ${light ? "brightness-0 invert" : ""}`}
+                className={`h-8 w-auto transition-[filter] lg:h-11 duration-300 ${light ? "brightness-0 invert" : ""}`}
               />
             </a>
 

@@ -13,7 +13,7 @@ type Variant = "primary" | "outline" | "ghost" | "inverse";
 type Size = "sm" | "md" | "lg";
 
 const base =
-  "relative inline-flex items-center justify-center gap-2 rounded-md font-medium " +
+  "relative inline-flex items-center justify-center gap-2 rounded-[0.5rem] font-medium " +
   "transition-colors duration-300 will-change-transform select-none";
 
 const variants: Record<Variant, string> = {

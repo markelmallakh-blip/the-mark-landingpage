@@ -14,7 +14,13 @@ export type Shot = {
   alt: string;
   /** Which page or screen it is, e.g. "Homepage". */
   label: string;
+  /** Pixel size of the file, so frames never crop or stretch it. */
+  w: number;
+  h: number;
 };
+
+/** A screenshot's own shape, as a CSS aspect-ratio. */
+export const shotRatio = (s: Shot) => `${s.w} / ${s.h}`;
 
 export type Project = {
   slug: string;

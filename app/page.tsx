@@ -10,24 +10,22 @@ import { MotionProvider } from "@/components/MotionProvider";
 import { Navbar } from "@/components/Navbar";
 import { Projects } from "@/components/Projects";
 import { Services } from "@/components/Services";
-import { TravelingDot } from "@/components/TravelingDot";
 import { Values } from "@/components/Values";
 
 export default function Home() {
   return (
     <MotionProvider>
-      <TravelingDot />
       <Navbar />
       <main id="main">
         <Hero />
+        <Projects />
         <Insights />
         <Marquee />
+        <Compare />
         <About />
         <Services />
         <Feedback />
-        <Projects />
         <Values />
-        <Compare />
         <Booking />
       </main>
       <Footer />

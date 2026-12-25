@@ -1,220 +1,95 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
-import { useEffect, useState, type ReactNode } from "react";
-import { easeOutExpo, viewportSoft } from "@/lib/motion";
+import { useInView } from "framer-motion";
+import { useRef, type CSSProperties, type ReactNode } from "react";
 
-type RevealProps = {
-  children: ReactNode;
-  delay?: number;
-  y?: number;
-  className?: string;
-  as?: "div" | "li" | "span" | "p";
-};
+type Tag = "div" | "li" | "span" | "p" | "section" | "ul" | "ol" | "dl" | "figure";
 
-/**
- * Content is simply there when you arrive — no fade-in on every block, which
- * is what made the page feel templated (and left sections blank mid-scroll).
- * Kept as a component so the markup stays stable; `delay` and `y` are ignored.
- */
-export function Reveal({ children, className, as = "div" }: RevealProps) {
-  const Tag = as;
-  return <Tag className={className}>{children}</Tag>;
+/** True once the element has scrolled into view; stays true. */
+export function useEntered<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
+  const entered = useInView(ref, { once: true, margin: "0px 0px -12% 0px" });
+  return [ref, entered] as const;
 }
 
 /**
- * Deterministic pseudo-random in [0,1). Seeded by character index so the
- * server and the client generate identical scatter — Math.random() here would
- * mismatch on hydration and React would throw the markup away.
+ * A block that rises into place the first time it's scrolled to. The motion is
+ * a CSS transition (see "Entrances" in globals.css): this only flips data-in.
+ * `delay` is in seconds, for staggering siblings.
  */
-const scatter = (i: number, salt: number) => {
-  const v = Math.sin(i * 12.9898 + salt * 78.233) * 43758.5453;
-  return v - Math.floor(v);
-};
-
-const r2 = (n: number) => Math.round(n * 100) / 100;
-
-/**
- * Per-character headline entrance: every letter starts at its own random
- * offset and rotation, then settles onto the baseline in a left-to-right
- * stagger. Scattered type resolving into a clean line — the same chaos → order
- * idea the hero canvas runs on, at the scale of a word.
- *
- * Words stay unbroken (`inline-block` per word) so the line still wraps at
- * word boundaries. The animated characters are hidden from assistive tech and
- * the real string is exposed via aria-label, so it reads as one sentence.
- */
-export function WaveText({
-  lines,
+export function Reveal({
+  children,
   className,
   delay = 0,
-  id,
-  accentFinal = false,
-  as: Tag = "h2",
+  as = "div",
+  style,
 }: {
-  lines: string[];
-  className?: string;
+  children: ReactNode;
   delay?: number;
-  id?: string;
-  /** Colour the last character — the brand full stop. */
-  accentFinal?: boolean;
-  as?: "h1" | "h2" | "h3" | "p" | "div";
+  /** Kept for older call sites; the distance is set in CSS. */
+  y?: number;
+  className?: string;
+  as?: Tag;
+  style?: CSSProperties;
 }) {
-  const reduced = useReducedMotion();
-  const MotionTag = motion[Tag];
-  const label = lines.join(" ");
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => setReady(true), []);
-
-  let charIndex = 0;
-  const totalChars = lines.reduce((n, l) => n + l.length, 0);
-
-  /**
-   * Server-render the plain, settled headline and only split it into animated
-   * characters after mount.
-   *
-   * Framer serialises a motion element's inline style differently on the
-   * server than the client computes it — `transform-origin` vs
-   * `transformOrigin`, `"0"` vs `0` — so SSR-ing 36 animated spans is a
-   * guaranteed hydration mismatch no matter how the numbers are rounded.
-   * Rendering the text plainly sidesteps the whole class of problem, and has
-   * the nice side effect that the headline is readable with JS disabled.
-   * The section sits well below the fold, so the swap is never seen.
-   */
-  if (!ready) {
-    return (
-      <Tag className={className} id={id}>
-        {lines.map((line, li) => (
-          <span key={li} className="block">
-            {line}
-          </span>
-        ))}
-      </Tag>
-    );
-  }
-
+  const [ref, entered] = useEntered<HTMLElement>();
+  const Tag = as as "div";
   return (
-    <MotionTag
+    <Tag
+      ref={ref as React.RefObject<HTMLDivElement>}
+      data-reveal="rise"
+      data-in={entered ? "" : undefined}
       className={className}
-      id={id}
-      aria-label={label}
-      initial="hidden"
-      whileInView="show"
-      viewport={viewportSoft}
+      style={{ ...style, "--d": `${Math.round(delay * 1000)}ms` } as CSSProperties}
     >
-      {lines.map((line, li) => (
-        <span key={li} className="block" aria-hidden="true">
-          {line.split(" ").map((word, wi) => (
-            <span key={wi} className="inline-block whitespace-nowrap">
-              {word.split("").map((char, ci) => {
-                const i = charIndex++;
-                const isFinal =
-                  accentFinal && li === lines.length - 1 && i === totalChars - 1;
-
-                return (
-                  <motion.span
-                    key={ci}
-                    className={`inline-block ${isFinal ? "text-mark" : ""}`}
-                    style={{ transformOrigin: "50% 60%" }}
-                    variants={{
-                      hidden: reduced
-                        ? { opacity: 0 }
-                        : {
-                            opacity: 0,
-                            /* Spread wide enough to read as thrown, not nudged. */
-                            y: `${r2(-70 + scatter(i, 1) * 260)}%`,
-                            x: `${r2((scatter(i, 2) - 0.5) * 90)}%`,
-                            rotate: r2((scatter(i, 3) - 0.5) * 58),
-                          },
-                      show: {
-                        opacity: 1,
-                        y: "0%",
-                        x: "0%",
-                        rotate: 0,
-                        transition: reduced
-                          ? { duration: 0.25, delay: 0 }
-                          : {
-                              type: "spring",
-                              stiffness: 190,
-                              damping: 24,
-                              mass: 0.9,
-                              delay: delay + i * 0.028,
-                            },
-                      },
-                    }}
-                  >
-                    {char}
-                  </motion.span>
-                );
-              })}
-              {/* the space that split() ate */}
-              {wi < line.split(" ").length - 1 && (
-                <span className="inline-block">&nbsp;</span>
-              )}
-            </span>
-          ))}
-        </span>
-      ))}
-    </MotionTag>
+      {children}
+    </Tag>
   );
 }
 
 /**
- * Headline reveal. Pass each visual line as a separate string so the mask
- * animates line by line — the line breaks are an editorial decision, not a
- * side effect of the viewport width.
+ * A headline that comes up word by word. Screen readers get the sentence as
+ * one string; the animated words are hidden from them.
  */
-export function MaskText({
-  lines,
-  className,
-  lineClassName,
-  delay = 0,
+export function Headline({
+  text,
   id,
   as: Tag = "h2",
+  className = "",
+  end,
+  delay = 0,
 }: {
-  lines: (string | ReactNode)[];
-  className?: string;
-  lineClassName?: string;
-  delay?: number;
+  text: string;
   id?: string;
-  as?: "h1" | "h2" | "h3" | "p" | "div";
+  as?: "h1" | "h2" | "h3" | "p";
+  className?: string;
+  /** Rides in with the last word — the brand full stop. */
+  end?: ReactNode;
+  delay?: number;
 }) {
-  const reduced = useReducedMotion();
-  const MotionTag = motion[Tag];
-
-  /* The trigger has to live on the unclipped parent: a line sitting at
-     translateY(110%) is clipped by its own mask, so an observer watching it
-     would never see it intersect — and it would never reveal. */
+  const [ref, entered] = useEntered<HTMLHeadingElement>();
+  const words = text.split(" ");
   return (
-    <MotionTag
-      className={className}
+    <Tag
+      ref={ref}
       id={id}
-      initial="hidden"
-      whileInView="show"
-      viewport={viewportSoft}
+      aria-label={text}
+      data-reveal="words"
+      data-in={entered ? "" : undefined}
+      className={className}
+      style={{ "--d": `${Math.round(delay * 1000)}ms` } as CSSProperties}
     >
-      {lines.map((line, i) => (
-        <span key={i} className="block overflow-hidden pb-[0.06em]">
-          <motion.span
-            className={`block ${lineClassName ?? ""}`}
-            variants={{
-              hidden: { y: reduced ? 0 : "110%", opacity: reduced ? 0 : 1 },
-              show: {
-                y: "0%",
-                opacity: 1,
-                transition: {
-                  duration: reduced ? 0.25 : 0.9,
-                  ease: easeOutExpo,
-                  delay: reduced ? 0 : delay + i * 0.08,
-                },
-              },
-            }}
-          >
-            {line}
-          </motion.span>
+      {words.map((w, i) => (
+        <span key={i} aria-hidden="true">
+          <span className="hl-word">
+            <span style={{ "--i": i } as CSSProperties}>
+              {w}
+              {i === words.length - 1 && end}
+            </span>
+          </span>
+          {i < words.length - 1 && " "}
         </span>
       ))}
-    </MotionTag>
+    </Tag>
   );
 }

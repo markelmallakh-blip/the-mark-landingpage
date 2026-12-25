@@ -19,6 +19,8 @@
   --color-mark-ink: #1820d1;
   --color-mark-soft: #9ba1ff;
   --color-mark-tint: #eceeff;
+  /* The Work section: the brand blue taken right down, still clearly blue. */
+  --color-navy: #0a0f3d;
   /* Legacy accent slots, kept on-palette */
   --color-pink: #6d74ff;
   --color-teal: #b9bdff;
@@ -28,7 +30,7 @@
   --color-line-strong: rgba(11, 13, 31, 0.2);
 
   /* Type */
-  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
   --font-signature: var(--font-mrs-saint), cursive;
@@ -37,9 +39,9 @@
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-spring: cubic-bezier(0.22, 1.4, 0.36, 1);
 
-  /* Radii — restrained, formal corners */
-  --radius-mark: 0.5rem;
-  --radius-mark-lg: 0.75rem;
+  /* Radii — tight, precise corners */
+  --radius-mark: 0.375rem;
+  --radius-mark-lg: 0.625rem;
 }
 
 /* ============================================================
@@ -124,6 +126,14 @@
   }
 }
 
+@utility no-scrollbar {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 /* Editorial display sizes */
 @utility display-hero {
   /* Sized so "Good ideas deserve" holds one line in its column at every width. */
@@ -146,6 +156,26 @@
   font-size: clamp(2.25rem, 6.2vw, 5.75rem);
   line-height: 0.92;
   letter-spacing: -0.038em;
+}
+
+/* The headline voice: Archivo pulled narrow, heavy, in capitals. */
+@utility display-condensed {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 68;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.012em;
+  line-height: 0.9;
+}
+
+@utility heading-section {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 68;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.012em;
+  line-height: 0.9;
+  font-size: clamp(2.75rem, 6.6vw, 6.5rem);
 }
 
 @utility display-md {
@@ -250,12 +280,7 @@ body[data-scroll-locked="true"] {
   animation: marquee 38s linear infinite;
 }
 
-/* ============================================================
-   The travelling dot (components/TravelingDot.tsx)
-   Every full stop is a real circle and a stop on the dot's route.
-   While the dot is travelling, the stops step aside for it.
-   ============================================================ */
-
+/* The brand full stop: every headline's last dot is a real circle. */
 .dot-mark {
   display: inline-block;
   width: 0.19em;
@@ -264,15 +289,158 @@ body[data-scroll-locked="true"] {
   border-radius: 9999px;
 }
 
-html[data-dot="on"] [data-dot-stop]:not([data-dot-stop="fill"]) {
-  visibility: hidden;
+/* ============================================================
+   Entrances (components/ui/Reveal.tsx sets data-in once a block
+   scrolls into view). Plain CSS transitions, so nothing has to
+   hydrate before the page is readable.
+   ============================================================ */
+
+[data-reveal="rise"] {
+  opacity: 0;
+  transform: translateY(1.75rem);
+  transition:
+    opacity 0.8s var(--ease-out-expo) var(--d, 0ms),
+    transform 0.9s var(--ease-out-expo) var(--d, 0ms);
 }
 
-/* The point the dot is resting on lights up. */
-.dot-row .dot-title {
-  transition: color 0.4s var(--ease-out-expo);
+[data-reveal="rise"][data-in] {
+  opacity: 1;
+  transform: none;
 }
 
-.dot-row:has([data-dot-active]) .dot-title {
-  color: var(--color-mark);
+/* Headlines come up word by word from behind their own baseline. */
+.hl-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-block: 0.08em;
+  margin-block: -0.08em;
+}
+
+.hl-word > span {
+  display: inline-block;
+  white-space: nowrap;
+  transform: translateY(112%);
+  transition: transform 0.95s var(--ease-out-expo);
+  transition-delay: calc(var(--d, 0ms) + var(--i, 0) * 55ms);
+}
+
+[data-in] .hl-word > span {
+  transform: none;
+}
+
+/* The eyebrow: the brand dot pops in beside the section's name. */
+.eyebrow-dot {
+  transform: scale(0);
+  transition: transform 0.6s var(--ease-spring);
+}
+
+[data-in] .eyebrow-dot {
+  transform: none;
+}
+
+/* A dashed line whose dashes keep travelling along it (the AI-or-us icons). */
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.dash-flow {
+  animation: dash-flow 1.6s linear infinite;
+}
+
+/* Clock hands: both turn about the middle of the 32-unit icon. */
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.clock-hand {
+  transform-box: view-box;
+  transform-origin: 16px 16px;
+  animation: turn var(--turn, 4s) linear infinite;
+}
+
+/* The other icon loops. Distances are in the icon's own 32-unit grid. */
+@keyframes ico-note {
+  0%,
+  100% {
+    transform: translateY(7px);
+  }
+  40%,
+  62% {
+    transform: translateY(0);
+  }
+}
+
+.ico-note {
+  animation: ico-note 2.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes ico-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-1.9px);
+  }
+}
+
+.ico-bob {
+  animation: ico-bob 1.6s ease-in-out infinite;
+}
+
+@keyframes ico-copy {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(3.5px, 3.5px);
+  }
+}
+
+.ico-copy {
+  animation: ico-copy 2.2s ease-in-out infinite;
+}
+
+@keyframes ico-tick {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  38%,
+  84% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+.ico-tick {
+  animation: ico-tick 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clock-hand,
+  .dash-flow,
+  .ico-note,
+  .ico-bob,
+  .ico-copy,
+  .ico-tick {
+    animation: none;
+  }
+
+  .ico-note {
+    transform: translateY(2px);
+  }
 }

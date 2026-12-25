@@ -241,7 +241,6 @@ export function Hero() {
       data-nav="dark"
       id="top"
       ref={wrapRef}
-      data-dot-pin=""
       className={`relative bg-ink ${reduced ? "" : "h-[440svh]"}`}
       aria-labelledby="hero-title"
     >
@@ -309,8 +308,6 @@ export function Hero() {
                 >
                   Mark Amir
                   <span
-                    data-dot-stop=""
-                    data-dot-at="0.95"
                     aria-hidden="true"
                     className="dot-mark bg-mark"
                   />
@@ -332,15 +329,19 @@ export function Hero() {
           className="container-mark absolute inset-x-0 bottom-0 z-10 grid gap-y-8 pb-10 text-paper will-change-transform md:pb-14 lg:grid-cols-12 lg:items-end lg:gap-x-10 lg:pb-16"
         >
           <div className="lg:col-span-7">
-            <motion.p {...rise(0.05)} className="text-[0.9375rem] font-medium text-paper/75">
-              The Mark &middot; UX &amp; product design studio
+            <motion.p
+              {...rise(0.05)}
+              className="flex items-center gap-3 text-[0.8125rem] font-semibold uppercase tracking-[0.08em] text-paper"
+            >
+              <span aria-hidden="true" className="size-2.5 rounded-full bg-mark" />
+              UX &amp; product design studio
             </motion.p>
             <motion.h1
               {...rise(0.12)}
               id="hero-title"
-              className="mt-5 max-w-[16ch] font-display text-[clamp(2.5rem,5vw,5rem)] font-bold leading-[1] tracking-[-0.035em] text-paper"
+              className="display-condensed mt-5 max-w-[13ch] text-[clamp(3rem,7vw,6.75rem)] text-paper"
             >
-              Good ideas deserve a great digital experience
+              Good ideas deserve great design
               <Dot at={0} />
             </motion.h1>
           </div>

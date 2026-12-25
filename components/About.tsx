@@ -20,7 +20,7 @@ const principles = [
 function Pill({ still, className = "" }: { still: keyof typeof stills; className?: string }) {
   return (
     <span
-      className={`relative mx-[0.12em] h-[0.78em] w-[1.75em] translate-y-[0.08em] overflow-hidden rounded-full bg-paper-2 align-baseline ${className}`}
+      className={`relative mx-[0.1em] h-[0.72em] w-[1.5em] overflow-hidden rounded-[0.08em] bg-paper-2 align-baseline ${className}`}
     >
       <VideoStill src={asset(filmSrc)} {...stills[still]} className="absolute inset-0" />
     </span>
@@ -35,11 +35,12 @@ export function About() {
       aria-labelledby="about-title"
     >
       <div className="container-mark">
-        <SectionLabel index="01">About</SectionLabel>
+        <SectionLabel>About</SectionLabel>
 
+        <Reveal>
         <h2
           id="about-title"
-          className="mt-10 font-display text-[clamp(2.75rem,7.6vw,7.75rem)] font-bold leading-[0.95] tracking-[-0.045em] md:mt-14"
+          className="display-condensed mt-8 text-[clamp(2.75rem,8.4vw,8.25rem)] md:mt-12"
         >
           We design<span className="md:hidden">.</span>{" "}
           <Pill still="atWork" className="hidden md:inline-block" />
@@ -48,8 +49,9 @@ export function About() {
           <Pill still="coffee" className="hidden md:inline-block" /> a mark
           <Dot />
         </h2>
+        </Reveal>
 
-        <div className="mt-16 grid gap-5 md:mt-20 lg:grid-cols-12">
+        <Reveal delay={0.1} className="mt-12 grid gap-5 md:mt-16 lg:grid-cols-12">
           <figure className="aspect-[4/3] overflow-hidden rounded-mark-lg bg-paper-2 lg:col-span-8 lg:aspect-[16/10]">
             <VideoStill src={asset(filmSrc)} {...stills.atWork} />
           </figure>
@@ -63,25 +65,27 @@ export function About() {
               <VideoStill src={asset(filmSrc)} {...stills.coffee} />
             </figure>
           </div>
-        </div>
+        </Reveal>
 
-        <ol className="mt-5 grid gap-5 md:grid-cols-3">
+        <ol className="mt-12 grid gap-x-8 md:mt-16 md:grid-cols-3">
           {principles.map((p, i) => (
-            <li
+            <Reveal
+              as="li"
               key={p.title}
-              className="dot-row flex flex-col justify-between gap-10 rounded-mark-lg bg-paper-2 p-6 md:min-h-[13rem] md:p-7"
+              delay={i * 0.1}
+              className="flex gap-4 border-t border-line-strong py-6"
             >
-              <span className="flex items-center gap-2.5 font-mono text-[0.8125rem] text-mark">
-                <span data-dot-stop="" aria-hidden="true" className="size-2 rounded-full bg-mark" />
-                {String(i + 1).padStart(2, "0")}
-              </span>
+              <span
+                aria-hidden="true"
+                className="mt-[0.55rem] size-2.5 shrink-0 rounded-full bg-mark"
+              />
               <div>
-                <h3 className="dot-title font-display text-[1.5rem] font-bold leading-[1.1] tracking-[-0.025em]">
+                <h3 className="font-display text-[1.375rem] font-semibold leading-[1.15] tracking-[-0.02em]">
                   {p.title}
                 </h3>
-                <p className="mt-2 text-[0.9375rem] text-ink-3">{p.body}</p>
+                <p className="mt-2 text-[0.9375rem] leading-[1.5] text-ink-2">{p.body}</p>
               </div>
-            </li>
+            </Reveal>
           ))}
         </ol>
 
@@ -90,7 +94,7 @@ export function About() {
             {realStats.map((s, i) => (
               <Reveal key={s.label} delay={i * 0.06} className="flex flex-col gap-2">
                 <dt className="order-2 text-[0.9375rem] text-ink-3">{s.label}</dt>
-                <dd className="order-1 font-display text-[clamp(2.5rem,4.5vw,4rem)] font-bold leading-none tracking-[-0.04em] text-mark">
+                <dd className="display-condensed order-1 text-[clamp(2.75rem,5vw,4.5rem)] text-mark">
                   {s.value}
                   {s.suffix}
                 </dd>

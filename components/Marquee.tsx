@@ -16,7 +16,7 @@ function Run() {
     <div className="flex shrink-0 items-center">
       {words.map((w) => (
         <span key={w} className="flex items-center">
-          <span className="whitespace-nowrap px-[0.35em]">{w}</span>
+          <span className="whitespace-nowrap px-[0.9em]">{w}</span>
           <span className="size-[0.22em] shrink-0 rounded-full bg-mark" />
         </span>
       ))}
@@ -26,7 +26,7 @@ function Run() {
 
 export function Marquee() {
   return (
-    <section aria-label="What we design" className="overflow-hidden border-y border-line py-6 md:py-8">
+    <section aria-label="What we design" className="overflow-hidden border-y border-line-strong py-5 md:py-6">
       <ul className="sr-only">
         {words.map((w) => (
           <li key={w}>{w}</li>
@@ -34,7 +34,7 @@ export function Marquee() {
       </ul>
       <div
         aria-hidden="true"
-        className="marquee flex w-max font-display text-[clamp(2.5rem,6vw,5.5rem)] font-bold leading-none tracking-[-0.035em] hover:[animation-play-state:paused]"
+        className="marquee flex w-max display-condensed text-[clamp(1.5rem,2.6vw,2.25rem)] text-ink hover:[animation-play-state:paused]"
       >
         <Run />
         <Run />
