@@ -333,7 +333,7 @@ body[data-scroll-locked="true"] {
    tilt, the same everywhere on the page. */
 .eyebrow-pill {
   opacity: 0;
-  transform: translateY(0.6rem) rotate(-16deg) scale(0.8);
+  transform: translateY(0.6rem) rotate(16deg) scale(0.8);
   transition:
     transform 0.9s var(--ease-spring),
     opacity 0.3s ease;
@@ -341,13 +341,13 @@ body[data-scroll-locked="true"] {
 
 .eyebrow-pill[data-in] {
   opacity: 1;
-  transform: rotate(3deg);
+  transform: rotate(-3deg);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .eyebrow-pill {
     opacity: 1;
-    transform: rotate(3deg);
+    transform: rotate(-3deg);
     transition: none;
   }
 }

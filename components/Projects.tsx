@@ -252,6 +252,7 @@ function Slider({ onOpen }: { onOpen: (slug: string, el: HTMLElement) => void })
           label="Selected work"
           id="work-title"
           tone="paper"
+          cut="var(--color-navy)"
           title="Marks we’ve left"
           intro="Websites, shops and booking platforms designed for clients in Egypt, Saudi Arabia and the UAE."
         />

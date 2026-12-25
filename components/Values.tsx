@@ -81,7 +81,7 @@ function Sheet({
       <div className="grid min-h-[20rem] gap-6 px-5 pb-6 pt-4 md:min-h-[23rem] md:grid-cols-12 md:gap-6 md:px-8 md:pb-8 md:pt-6">
         <div className="flex flex-col justify-between gap-6 md:col-span-6">
           <div>
-            <SectionLabel>{promise.tab}</SectionLabel>
+            <SectionLabel cut={shades[index % shades.length]}>{promise.tab}</SectionLabel>
             <h3 className="display-condensed max-w-[11ch] text-[clamp(2.5rem,5vw,4.75rem)]">
               {promise.title}
             </h3>

@@ -13,6 +13,7 @@ export function SectionHeader({
   title,
   intro,
   tone = "ink",
+  cut,
   dot = true,
 }: {
   /** Accepted for older call sites; sections aren't numbered. */
@@ -23,13 +24,15 @@ export function SectionHeader({
   title: string;
   intro?: ReactNode;
   tone?: "ink" | "paper";
+  /** The section's background, for the ring cut around the eyebrow. */
+  cut?: string;
   /** End the headline with the brand full stop. */
   dot?: boolean;
 }) {
   const onBlue = tone === "paper";
   return (
     <div>
-      <SectionLabel tone={tone}>{label}</SectionLabel>
+      <SectionLabel tone={tone} cut={cut}>{label}</SectionLabel>
 
       <div className="grid gap-y-6 lg:grid-cols-12 lg:items-end lg:gap-x-6">
         <Headline

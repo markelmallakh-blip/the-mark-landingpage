@@ -77,7 +77,9 @@ export function Services() {
       aria-labelledby="services-title"
     >
       <div className="container-mark">
-        <SectionLabel>What we do</SectionLabel>
+        {/* The giant word sits lower in its line box, so the sticker reaches
+            further down to touch it. */}
+        <SectionLabel className="-mb-[max(0.625rem,1.5vw)]!">What we do</SectionLabel>
 
         <Headline
           id="services-title"
