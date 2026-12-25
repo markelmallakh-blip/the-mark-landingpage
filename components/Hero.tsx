@@ -7,6 +7,7 @@ import { asset } from "@/lib/site";
 import { MarkButton } from "./ui/Button";
 import { ArrowDown, ArrowUpRight } from "./ui/Marks";
 import { Dot } from "./ui/SectionHeader";
+import { EYEBROW_FROM, EYEBROW_TILT, eyebrowPill } from "./ui/SectionLabel";
 
 /**
  * THE HERO — a scroll-driven film.
@@ -330,16 +331,25 @@ export function Hero() {
         >
           <div className="lg:col-span-7">
             <motion.p
-              {...rise(0.05)}
-              className="flex items-center gap-3 text-[0.8125rem] font-semibold uppercase tracking-[0.08em] text-paper"
+              initial={{
+                opacity: 0,
+                y: reduced ? 0 : 16,
+                rotate: reduced ? EYEBROW_TILT : EYEBROW_FROM,
+                scale: reduced ? 1 : 0.8,
+              }}
+              animate={{ opacity: 1, y: 0, rotate: EYEBROW_TILT, scale: 1 }}
+              transition={{
+                opacity: { duration: 0.3, delay: reduced ? 0 : 0.05 },
+                default: { type: "spring", stiffness: 170, damping: 13, delay: reduced ? 0 : 0.05 },
+              }}
+              className={eyebrowPill(true)}
             >
-              <span aria-hidden="true" className="size-2.5 rounded-full bg-mark" />
               UX &amp; product design studio
             </motion.p>
             <motion.h1
               {...rise(0.12)}
               id="hero-title"
-              className="display-condensed mt-5 max-w-[13ch] text-[clamp(3rem,7vw,6.75rem)] text-paper"
+              className="display-condensed max-w-[13ch] text-[clamp(3rem,7vw,6.75rem)] text-paper"
             >
               Good ideas deserve great design
               <Dot at={0} />

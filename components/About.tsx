@@ -40,7 +40,7 @@ export function About() {
         <Reveal>
         <h2
           id="about-title"
-          className="display-condensed mt-8 text-[clamp(2.75rem,8.4vw,8.25rem)] md:mt-12"
+          className="display-condensed text-[clamp(2.75rem,8.4vw,8.25rem)]"
         >
           We design<span className="md:hidden">.</span>{" "}
           <Pill still="atWork" className="hidden md:inline-block" />

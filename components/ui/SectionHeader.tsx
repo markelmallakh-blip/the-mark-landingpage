@@ -31,7 +31,7 @@ export function SectionHeader({
     <div>
       <SectionLabel tone={tone}>{label}</SectionLabel>
 
-      <div className="mt-8 grid gap-y-6 md:mt-12 lg:grid-cols-12 lg:items-end lg:gap-x-6">
+      <div className="grid gap-y-6 lg:grid-cols-12 lg:items-end lg:gap-x-6">
         <Headline
           id={id}
           text={title}

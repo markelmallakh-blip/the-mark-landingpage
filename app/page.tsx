@@ -24,8 +24,12 @@ export default function Home() {
         <Compare />
         <About />
         <Services />
-        <Feedback />
-        <Values />
+        {/* Feedback holds still while Why us slides over it; the wrapper is
+            what lets go of it again once Why us has passed. */}
+        <div className="relative">
+          <Feedback />
+          <Values />
+        </div>
         <Booking />
       </main>
       <Footer />

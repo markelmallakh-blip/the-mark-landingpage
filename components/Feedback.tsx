@@ -46,21 +46,44 @@ export function Feedback() {
     ["inset(8% 9% 8% 9% round 14px)", "inset(0% 0% 0% 0% round 0px)"],
   );
 
+  // The section holds still while Why us slides up over it. Taller than the
+  // screen, it holds once its last line is in view instead of at the top.
+  const [top, setTop] = useState(0);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const measure = () => setTop(Math.min(0, window.innerHeight - el.offsetHeight));
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    window.addEventListener("resize", measure);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, []);
+
   return (
-    <section ref={ref} data-nav="dark" className="relative text-paper" aria-labelledby="feedback-title">
+    <section
+      ref={ref}
+      data-nav="dark"
+      style={{ top }}
+      className={`${reduced ? "relative" : "sticky"} flex min-h-[100lvh] flex-col justify-center text-paper`}
+      aria-labelledby="feedback-title"
+    >
       <motion.div
         aria-hidden="true"
         style={reduced ? undefined : { clipPath: clip }}
         className="absolute inset-0 bg-ink will-change-[clip-path]"
       />
-      <div className="container-mark relative grid items-center gap-12 py-24 md:py-32 lg:grid-cols-2 lg:gap-16">
+      <div className="container-mark relative grid w-full items-center gap-12 py-24 md:py-32 lg:grid-cols-2 lg:gap-16">
         <div>
           <SectionLabel tone="paper">Feedback</SectionLabel>
           <Headline
             id="feedback-title"
             text="Comments? Bring them"
             end={<Dot />}
-            className="heading-section mt-8 max-w-[10ch] md:mt-12"
+            className="heading-section max-w-[10ch]"
           />
           <Reveal delay={0.25}>
             <p className="mt-8 max-w-[44ch] text-base leading-[1.6] text-paper/70 md:text-[1.0625rem]">

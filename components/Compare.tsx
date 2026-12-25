@@ -316,7 +316,8 @@ export function Compare() {
           <Headline
             id="compare-title"
             text="Can’t AI just do it?"
-            className="display-condensed max-w-[8ch] text-[clamp(4.5rem,17.5vw,19rem)] leading-[0.84]"
+            // Phones: set wider and larger so the question fills the screen.
+            className="display-condensed max-w-[8ch] text-[23.5vw] font-black! leading-[0.84] max-md:[font-variation-settings:'wdth'_80]! md:text-[clamp(4.5rem,17.5vw,19rem)]"
           />
           <Reveal delay={0.35}>
             <p className="mx-auto mt-8 max-w-[36ch] text-base leading-[1.55] text-paper/85 md:mt-10 md:text-xl">

@@ -329,14 +329,27 @@ body[data-scroll-locked="true"] {
   transform: none;
 }
 
-/* The eyebrow: the brand dot pops in beside the section's name. */
-.eyebrow-dot {
-  transform: scale(0);
-  transition: transform 0.6s var(--ease-spring);
+/* The eyebrow: a sticker that swings onto the headline and settles at one
+   tilt, the same everywhere on the page. */
+.eyebrow-pill {
+  opacity: 0;
+  transform: translateY(0.6rem) rotate(-16deg) scale(0.8);
+  transition:
+    transform 0.9s var(--ease-spring),
+    opacity 0.3s ease;
 }
 
-[data-in] .eyebrow-dot {
-  transform: none;
+.eyebrow-pill[data-in] {
+  opacity: 1;
+  transform: rotate(3deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eyebrow-pill {
+    opacity: 1;
+    transform: rotate(3deg);
+    transition: none;
+  }
 }
 
 /* A dashed line whose dashes keep travelling along it (the AI-or-us icons). */

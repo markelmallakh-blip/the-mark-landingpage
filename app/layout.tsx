@@ -108,7 +108,7 @@ export default function RootLayout({
       <body>
         {/* Without JavaScript nothing waits for an entrance animation. */}
         <noscript>
-          <style>{`[data-reveal],[data-reveal] .hl-word>span,[data-reveal] .eyebrow-dot{opacity:1!important;transform:none!important}`}</style>
+          <style>{`[data-reveal],[data-reveal] .hl-word>span{opacity:1!important;transform:none!important}`}</style>
         </noscript>
         {children}
         <script

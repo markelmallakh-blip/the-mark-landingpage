@@ -92,16 +92,14 @@ export function Navbar() {
           floating over (see data-nav on sections); the frosted glass behind
           them takes a tint of the same surface. */}
       <header className="fixed inset-x-0 top-0 z-[100] py-2 md:py-3">
+        {/* No edge: the glass runs a little past the bar and melts away, so
+            the page seems to go soft as it slides underneath. */}
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute inset-0 -z-10 border-b backdrop-blur-xl backdrop-saturate-150 transition-[background-color,border-color,opacity] duration-300 ${
+          className={`pointer-events-none absolute inset-x-0 top-0 -z-10 h-[150%] backdrop-blur-lg backdrop-saturate-150 transition-[background-color,opacity] duration-300 [mask-image:linear-gradient(to_bottom,black_0%,black_45%,transparent_100%)] ${
             scrolled && !open ? "opacity-100" : "opacity-0"
           } ${
-            tone === "blue"
-              ? "border-paper/15 bg-mark/55"
-              : tone === "dark"
-                ? "border-paper/10 bg-ink/45"
-                : "border-ink/10 bg-paper/70"
+            tone === "blue" ? "bg-mark/45" : tone === "dark" ? "bg-ink/40" : "bg-paper/60"
           }`}
         />
         <div className="container-mark">

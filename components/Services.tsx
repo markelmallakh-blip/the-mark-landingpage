@@ -83,7 +83,7 @@ export function Services() {
           id="services-title"
           text="Services"
           end={<Dot />}
-          className="display-condensed mt-6 text-[clamp(4.75rem,21vw,21rem)] leading-[0.8] md:mt-8"
+          className="display-condensed text-[clamp(4.75rem,21vw,21rem)] leading-[0.8]"
         />
 
         <Reveal
